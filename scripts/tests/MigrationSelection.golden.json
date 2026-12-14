@@ -1,0 +1,861 @@
+{
+  "schemaVersion": 1,
+  "provenance": {
+    "legacySelectorSha256": "57dd32fd8d52e17b155efdaffc27aed83c005f77d0d7975ed03957a9370fc7c0",
+    "nativeSelectorSha256": "65b579b0590a5cc91d4cfd9532993e6379dfb3f554e141e2f78d6026ef38b861",
+    "capturedFrom": "Actual Root selector CLI before additive native_run routing; 21 original paths plus canonical FileTaskProgress/SettingsIsolation cases. No old selector implementation is shipped or imported.",
+    "scopeFields": [
+      "full",
+      "product_build",
+      "migration_run",
+      "groups",
+      "windows_scripts",
+      "world_checks",
+      "engine_only",
+      "oracle",
+      "inventory"
+    ],
+    "packUpdateRouting": "Additive pack-update group and exact author-ownership/metadata source routes; existing captured scopes retained, with the new group included in complete registries.",
+    "mmcRouting": "Additive mmc-profile group for the actual Core assembly and read-only host foundations; complete/all-test registries include it. Core and host source changes retain native Main validation."
+  },
+  "scopes": {
+    "world-backups": {
+      "full": false,
+      "product_build": true,
+      "migration_run": true,
+      "groups": [
+        "world-backups"
+      ],
+      "windows_scripts": [
+        "Test-InstanceResources",
+        "Test-MapInstallAndRecycle",
+        "Test-ModpackUpdate",
+        "Test-ModpackUpdateUx",
+        "Test-BackupRetention",
+        "Test-WorldBackups",
+        "Test-WorldBackupGroups",
+        "Test-SaveBackupIntegration",
+        "Test-InstanceClone",
+        "Test-InstanceCloneGroups"
+      ],
+      "world_checks": true,
+      "engine_only": true,
+      "oracle": false,
+      "inventory": false
+    },
+    "resource-page": {
+      "full": false,
+      "product_build": true,
+      "migration_run": true,
+      "groups": [
+        "resource-entry",
+        "resource-paths",
+        "resource-files",
+        "resource-metadata"
+      ],
+      "windows_scripts": [
+        "Test-InstanceResources",
+        "Test-MapInstallAndRecycle",
+        "Test-BackgroundModes",
+        "Test-ResourceUpdates",
+        "Test-SaveBackupIntegration",
+        "Test-InstanceClone",
+        "Test-MapDetails",
+        "Test-ResourceEntryPoints",
+        "Test-ScreenshotGallery"
+      ],
+      "world_checks": true,
+      "engine_only": false,
+      "oracle": false,
+      "inventory": false
+    },
+    "instance-clone": {
+      "full": false,
+      "product_build": true,
+      "migration_run": true,
+      "groups": [
+        "instance-clone"
+      ],
+      "windows_scripts": [
+        "Test-EnvironmentHistory",
+        "Test-BackupRetention",
+        "Test-InstanceClone",
+        "Test-InstanceCloneGroups",
+        "Test-RecentEnvironmentChanges",
+        "Test-EnvironmentCoverage",
+        "Test-ExportVersionIsolation"
+      ],
+      "world_checks": true,
+      "engine_only": false,
+      "oracle": false,
+      "inventory": false
+    },
+    "release-script": {
+      "full": false,
+      "product_build": true,
+      "migration_run": false,
+      "groups": [],
+      "windows_scripts": [
+        "Test-Release"
+      ],
+      "world_checks": false,
+      "engine_only": false,
+      "oracle": false,
+      "inventory": false
+    },
+    "map-details-script": {
+      "full": false,
+      "product_build": true,
+      "migration_run": false,
+      "groups": [],
+      "windows_scripts": [
+        "Test-MapDetails"
+      ],
+      "world_checks": true,
+      "engine_only": false,
+      "oracle": false,
+      "inventory": false
+    },
+    "all-migration-groups": {
+      "full": false,
+      "product_build": false,
+      "migration_run": true,
+      "groups": [
+        "world-metadata",
+        "local-data",
+        "personal-options",
+        "keybindings",
+        "quick-play",
+        "resource-entry",
+        "resource-paths",
+        "resource-files",
+        "resource-metadata",
+        "world-backups",
+        "toolbox-surprise",
+        "environment-history",
+        "instance-clone",
+        "pack-update",
+        "mod-dependencies",
+        "mod-dependency-online",
+        "settings",
+        "mod-favorites",
+        "validation-loaders",
+        "legacy-java",
+        "foundation",
+        "mmc-profile",
+        "mmc-metadata",
+        "mmc-transactions",
+        "mmc-artifacts",
+        "mmc-configuration",
+        "mmc-archive",
+        "mmc-definition",
+        "mmc-java",
+        "mmc-runtime-environment",
+        "mmc-backend",
+        "mmc-variants",
+        "mmc-clone",
+        "mmc-lifecycle",
+        "mmc-catalog-paging",
+        "mmc-purge",
+        "mmc-history",
+        "mmc-definition-change",
+        "mmc-platform-origin",
+        "mmc-import-publication",
+        "mmc-package-revision",
+        "mmc-package-scope",
+        "mmc-package-update",
+        "mmc-standard-managed",
+        "mmc-legacy-adoption",
+        "mmc-import-recovery"
+      ],
+      "windows_scripts": [],
+      "world_checks": false,
+      "engine_only": false,
+      "oracle": false,
+      "inventory": false
+    },
+    "file-task-tests": {
+      "full": false,
+      "product_build": false,
+      "migration_run": true,
+      "groups": [
+        "world-backups",
+        "environment-history",
+        "instance-clone"
+      ],
+      "windows_scripts": [],
+      "world_checks": false,
+      "engine_only": false,
+      "oracle": false,
+      "inventory": false
+    },
+    "mod-favorites-tests": {
+      "full": false,
+      "product_build": false,
+      "migration_run": true,
+      "groups": ["mod-favorites"],
+      "windows_scripts": [],
+      "world_checks": false,
+      "engine_only": false,
+      "oracle": false,
+      "inventory": false
+    },
+    "settings-tests": {
+      "full": false,
+      "product_build": false,
+      "migration_run": true,
+      "groups": [
+        "settings"
+      ],
+      "windows_scripts": [],
+      "world_checks": false,
+      "engine_only": false,
+      "oracle": false,
+      "inventory": false
+    },
+    "world-backup-tests": {
+      "full": false,
+      "product_build": false,
+      "migration_run": true,
+      "groups": [
+        "world-backups"
+      ],
+      "windows_scripts": [],
+      "world_checks": false,
+      "engine_only": false,
+      "oracle": false,
+      "inventory": false
+    },
+    "mmc-profile-tests": {
+      "full": false,
+      "product_build": false,
+      "migration_run": true,
+      "groups": ["mmc-profile"],
+      "windows_scripts": [],
+      "world_checks": false,
+      "engine_only": false,
+      "oracle": false,
+      "inventory": false
+    },
+    "mmc-metadata-tests": {
+      "full": false,
+      "product_build": false,
+      "migration_run": true,
+      "groups": ["mmc-metadata"],
+      "windows_scripts": [],
+      "world_checks": false,
+      "engine_only": false,
+      "oracle": false,
+      "inventory": false
+    },
+    "mmc-transaction-tests": {
+      "full": false,
+      "product_build": false,
+      "migration_run": true,
+      "groups": ["mmc-transactions"],
+      "windows_scripts": [],
+      "world_checks": false,
+      "engine_only": false,
+      "oracle": false,
+      "inventory": false
+    },
+    "mmc-core-tests": {
+      "full": false, "product_build": false, "migration_run": true,
+      "groups": ["mmc-profile", "mmc-definition", "mmc-runtime-environment", "mmc-platform-origin", "mmc-package-revision", "mmc-package-scope", "mmc-package-update"], "windows_scripts": [],
+      "world_checks": false, "engine_only": false, "oracle": false, "inventory": false
+    },
+    "mmc-artifact-tests": {
+      "full": false, "product_build": false, "migration_run": true,
+      "groups": ["mmc-artifacts"], "windows_scripts": [],
+      "world_checks": false, "engine_only": false, "oracle": false, "inventory": false
+    },
+    "mmc-configuration-tests": {
+      "full": false, "product_build": false, "migration_run": true,
+      "groups": ["mmc-configuration"], "windows_scripts": [],
+      "world_checks": false, "engine_only": false, "oracle": false, "inventory": false
+    },
+    "mmc-archive-tests": {
+      "full": false, "product_build": false, "migration_run": true,
+      "groups": ["mmc-archive"], "windows_scripts": [],
+      "world_checks": false, "engine_only": false, "oracle": false, "inventory": false
+    },
+    "mmc-native-source-tests": {
+      "full": false, "product_build": false, "migration_run": true,
+      "groups": ["mmc-artifacts", "mmc-archive"], "windows_scripts": [],
+      "world_checks": false, "engine_only": false, "oracle": false, "inventory": false
+    },
+    "mmc-definition-tests": {
+      "full": false, "product_build": false, "migration_run": true,
+      "groups": ["mmc-definition"], "windows_scripts": [],
+      "world_checks": false, "engine_only": false, "oracle": false, "inventory": false
+    },
+    "mmc-java-tests": {
+      "full": false, "product_build": false, "migration_run": true,
+      "groups": ["mmc-java"], "windows_scripts": [],
+      "world_checks": false, "engine_only": false, "oracle": false, "inventory": false
+    },
+    "mmc-runtime-environment-tests": {
+      "full": false, "product_build": false, "migration_run": true,
+      "groups": ["mmc-runtime-environment"], "windows_scripts": [],
+      "world_checks": false, "engine_only": false, "oracle": false, "inventory": false
+    },
+    "mmc-backend-tests": {
+      "full": false, "product_build": false, "migration_run": true,
+      "groups": ["mmc-backend", "mmc-variants", "mmc-import-publication"], "windows_scripts": [],
+      "world_checks": false, "engine_only": false, "oracle": false, "inventory": false
+    },
+    "mmc-clone-tests": {
+      "full": false, "product_build": false, "migration_run": true,
+      "groups": ["mmc-clone"], "windows_scripts": [],
+      "world_checks": false, "engine_only": false, "oracle": false, "inventory": false
+    },
+    "mmc-lifecycle-tests": {
+      "full": false, "product_build": false, "migration_run": true,
+      "groups": ["mmc-lifecycle"], "windows_scripts": [],
+      "world_checks": false, "engine_only": false, "oracle": false, "inventory": false
+    },
+    "mmc-catalog-paging-tests": {
+      "full": false, "product_build": false, "migration_run": true,
+      "groups": ["mmc-catalog-paging"], "windows_scripts": [],
+      "world_checks": false, "engine_only": false, "oracle": false, "inventory": false
+    },
+    "mmc-purge-tests": {
+      "full": false, "product_build": false, "migration_run": true,
+      "groups": ["mmc-purge"], "windows_scripts": [],
+      "world_checks": false, "engine_only": false, "oracle": false, "inventory": false
+    },
+    "mmc-history-tests": {
+      "full": false, "product_build": false, "migration_run": true,
+      "groups": ["mmc-history"], "windows_scripts": [],
+      "world_checks": false, "engine_only": false, "oracle": false, "inventory": false
+    },
+    "mmc-definition-change-tests": {
+      "full": false, "product_build": false, "migration_run": true,
+      "groups": ["mmc-definition-change"], "windows_scripts": [],
+      "world_checks": false, "engine_only": false, "oracle": false, "inventory": false
+    },
+    "mmc-platform-origin-tests": {
+      "full": false, "product_build": false, "migration_run": true,
+      "groups": ["mmc-platform-origin"], "windows_scripts": [],
+      "world_checks": false, "engine_only": false, "oracle": false, "inventory": false
+    },
+    "mmc-package-revision-tests": {
+      "full": false, "product_build": false, "migration_run": true,
+      "groups": ["mmc-package-revision"], "windows_scripts": [],
+      "world_checks": false, "engine_only": false, "oracle": false, "inventory": false
+    },
+    "mmc-package-scope-tests": {
+      "full": false, "product_build": false, "migration_run": true,
+      "groups": ["mmc-package-scope"], "windows_scripts": [],
+      "world_checks": false, "engine_only": false, "oracle": false, "inventory": false
+    },
+    "mmc-package-update-tests": {
+      "full": false, "product_build": false, "migration_run": true,
+      "groups": ["mmc-package-update"], "windows_scripts": [],
+      "world_checks": false, "engine_only": false, "oracle": false, "inventory": false
+    },
+    "mmc-standard-managed-tests": {
+      "full": false, "product_build": false, "migration_run": true,
+      "groups": ["mmc-standard-managed"], "windows_scripts": [],
+      "world_checks": false, "engine_only": false, "oracle": false, "inventory": false
+    },
+    "mmc-legacy-adoption-tests": {
+      "full": false, "product_build": false, "migration_run": true,
+      "groups": ["mmc-legacy-adoption"], "windows_scripts": [],
+      "world_checks": false, "engine_only": false, "oracle": false, "inventory": false
+    },
+    "mmc-import-recovery-tests": {
+      "full": false, "product_build": false, "migration_run": true,
+      "groups": ["mmc-import-recovery"], "windows_scripts": [],
+      "world_checks": false, "engine_only": false, "oracle": false, "inventory": false
+    },
+    "mmc-package-stage-tests": {
+      "full": false, "product_build": false, "migration_run": true,
+      "groups": ["mmc-archive", "mmc-backend"], "windows_scripts": [],
+      "world_checks": false, "engine_only": false, "oracle": false, "inventory": false
+    },
+    "no-checks": {
+      "full": false,
+      "product_build": false,
+      "migration_run": false,
+      "groups": [],
+      "windows_scripts": [],
+      "world_checks": false,
+      "engine_only": false,
+      "oracle": false,
+      "inventory": false
+    },
+    "complete": {
+      "full": true,
+      "product_build": true,
+      "migration_run": true,
+      "groups": [
+        "world-metadata",
+        "local-data",
+        "personal-options",
+        "keybindings",
+        "quick-play",
+        "resource-entry",
+        "resource-paths",
+        "resource-files",
+        "resource-metadata",
+        "world-backups",
+        "toolbox-surprise",
+        "environment-history",
+        "instance-clone",
+        "pack-update",
+        "mod-dependencies",
+        "mod-dependency-online",
+        "settings",
+        "mod-favorites",
+        "validation-loaders",
+        "legacy-java",
+        "foundation",
+        "mmc-profile",
+        "mmc-metadata",
+        "mmc-transactions",
+        "mmc-artifacts",
+        "mmc-configuration",
+        "mmc-archive",
+        "mmc-definition",
+        "mmc-java",
+        "mmc-runtime-environment",
+        "mmc-backend",
+        "mmc-variants",
+        "mmc-clone",
+        "mmc-lifecycle",
+        "mmc-catalog-paging",
+        "mmc-purge",
+        "mmc-history",
+        "mmc-definition-change",
+        "mmc-platform-origin",
+        "mmc-import-publication",
+        "mmc-package-revision",
+        "mmc-package-scope",
+        "mmc-package-update",
+        "mmc-standard-managed",
+        "mmc-legacy-adoption",
+        "mmc-import-recovery"
+      ],
+      "windows_scripts": [
+        "Test-Release",
+        "Test-VersionListCancellation",
+        "Test-AuditFixes",
+        "Test-CustomEventAndSecret",
+        "Test-LauncherActivation",
+        "Test-MigratedControls",
+        "Test-Toolbox",
+        "Test-ToolboxMemory",
+        "Test-InstanceResources",
+        "Test-MapInstallAndRecycle",
+        "Test-BackgroundModes",
+        "Test-ResourceUpdates",
+        "Test-LocalGameFeatures",
+        "Test-GameFeatureRegressions",
+        "Test-ModpackUpdate",
+        "Test-ModpackUpdateUx",
+        "Test-ReviewFixes",
+        "Test-EnvironmentHistory",
+        "Test-BackupRetention",
+        "Test-RecentWorldCard",
+        "Test-LaunchDependencies",
+        "Test-DependencyActivation",
+        "Test-DependencyToggles",
+        "Test-WorldBackups",
+        "Test-WorldBackupGroups",
+        "Test-SaveBackupIntegration",
+        "Test-ModDependencies",
+        "Test-ModDependencyOnline",
+        "Test-ModDependencyGraph",
+        "Test-InstanceClone",
+        "Test-InstanceCloneGroups",
+        "Test-RecentEnvironmentChanges",
+        "Test-EnvironmentCoverage",
+        "Test-KeybindingGroups",
+        "Test-MapDetails",
+        "Test-ResourceEntryPoints",
+        "Test-WorldDetails",
+        "Test-ScreenshotGallery",
+        "Test-ToolboxDownload",
+        "Test-ModpackMode",
+        "Test-ModpackFolderScope",
+        "Test-IconCompatibility",
+        "Test-InstalledComponentLoading",
+        "Test-ExportVersionIsolation"
+      ],
+      "world_checks": true,
+      "engine_only": true,
+      "oracle": true,
+      "inventory": true
+    },
+    "pack-update": {
+      "full": false,
+      "product_build": true,
+      "migration_run": true,
+      "groups": [
+        "pack-update"
+      ],
+      "windows_scripts": [
+        "Test-ModpackUpdate",
+        "Test-ModpackUpdateUx"
+      ],
+      "world_checks": false,
+      "engine_only": false,
+      "oracle": false,
+      "inventory": false
+    },
+    "pack-update-tests": {
+      "full": false,
+      "product_build": false,
+      "migration_run": true,
+      "groups": [
+        "pack-update"
+      ],
+      "windows_scripts": [],
+      "world_checks": false,
+      "engine_only": false,
+      "oracle": false,
+      "inventory": false
+    },
+    "pack-update-metadata": {
+      "full": false,
+      "product_build": true,
+      "migration_run": true,
+      "groups": [
+        "pack-update",
+        "mod-dependencies"
+      ],
+      "windows_scripts": [
+        "Test-ModpackUpdate",
+        "Test-ModpackUpdateUx",
+        "Test-LaunchDependencies",
+        "Test-DependencyActivation",
+        "Test-ModDependencies",
+        "Test-ModDependencyOnline",
+        "Test-ModDependencyGraph"
+      ],
+      "world_checks": true,
+      "engine_only": false,
+      "oracle": false,
+      "inventory": false
+    },
+    "pack-update-shared": {
+      "full": false,
+      "product_build": true,
+      "migration_run": true,
+      "groups": [
+        "environment-history",
+        "instance-clone",
+        "pack-update"
+      ],
+      "windows_scripts": [
+        "Test-ModpackUpdate",
+        "Test-ModpackUpdateUx",
+        "Test-EnvironmentHistory",
+        "Test-BackupRetention",
+        "Test-LaunchDependencies",
+        "Test-InstanceClone",
+        "Test-InstanceCloneGroups",
+        "Test-RecentEnvironmentChanges",
+        "Test-EnvironmentCoverage",
+        "Test-ExportVersionIsolation"
+      ],
+      "world_checks": true,
+      "engine_only": false,
+      "oracle": false,
+      "inventory": false
+    }
+  },
+  "legacyCases": [
+    {
+      "path": "PCLCS/Minecraft/WorldBackupEngine.cs",
+      "scope": "world-backups",
+      "native": true
+    },
+    {
+      "path": "PCLLF.WPF.Core/Resources/ResourcePageController.cs",
+      "scope": "resource-page",
+      "native": true
+    },
+    {
+      "path": "PCLCS/Minecraft/InstanceCloneEngine.cs",
+      "scope": "instance-clone",
+      "native": true
+    },
+    {
+      "path": "Plain Craft Launcher 2/Modules/Minecraft/WorldBackups.vb",
+      "scope": "world-backups",
+      "native": false
+    },
+    {
+      "path": "scripts/Test-Release.ps1",
+      "scope": "release-script",
+      "native": false
+    },
+    {
+      "path": "scripts/Test-MapDetails.ps1",
+      "scope": "map-details-script",
+      "native": false
+    },
+    {
+      "path": "tests/PCLLF.Migration.Tests/Program.cs",
+      "scope": "all-migration-groups",
+      "native": false
+    },
+    {
+      "path": "tests/PCLLF.Migration.Tests/FileTaskProgressTests.cs",
+      "scope": "file-task-tests",
+      "native": false
+    },
+    {
+      "path": "tests/PCLLF.Migration.Tests/SettingsMicrosoftIsolationTests.cs",
+      "scope": "settings-tests",
+      "native": false
+    },
+    {
+      "path": "tests/PCLLF.Migration.Tests/WorldBackupPipelineTests.cs",
+      "scope": "world-backup-tests",
+      "native": false
+    },
+    {
+      "path": "tests/PCLLF.Modern.Wpf.Tests/Program.cs",
+      "scope": "no-checks",
+      "native": false
+    },
+    {
+      "path": ".github/workflows/modern-wpf.yml",
+      "scope": "no-checks",
+      "native": false
+    },
+    {
+      "path": "scripts/Sync-CnbRelease.py",
+      "scope": "no-checks",
+      "native": false
+    },
+    {
+      "path": "docs/BUILDING_MODERN.md",
+      "scope": "no-checks",
+      "native": false
+    },
+    {
+      "path": "MeloongCore",
+      "scope": "complete",
+      "native": true
+    },
+    {
+      "path": ".gitmodules",
+      "scope": "complete",
+      "native": true
+    },
+    {
+      "path": "modern/Core/PCLLF.Core.csproj",
+      "scope": "complete",
+      "native": true
+    },
+    {
+      "path": "PCLLF.WPF.Core/PCLLF.WPF.Core.csproj",
+      "scope": "complete",
+      "native": true
+    },
+    {
+      "path": "modern/future-shared/Contract.cs",
+      "scope": "complete",
+      "native": true
+    },
+    {
+      "path": "PCLCS/FutureShared.cs",
+      "scope": "complete",
+      "native": true
+    },
+    {
+      "path": "scripts/Select-MigrationChecks.py",
+      "scope": "complete",
+      "native": true
+    },
+    {
+      "path": "scripts/Write-BuildCredentials.ps1",
+      "scope": "complete",
+      "native": true
+    },
+    {
+      "path": "scripts/Build-UpdateBridge.ps1",
+      "scope": "complete",
+      "native": true
+    },
+    {
+      "path": "unknown future config.json",
+      "scope": "complete",
+      "native": true
+    }
+  ],
+  "nativeOnlyPaths": [
+    "modern/Main/FormMain.xaml.cs",
+    "modern/Main/PCL-Living-Fork.Modern.csproj",
+    "modern/Main/FormMain.xaml",
+    "modern/BuildEvents/filter-task/Lf.Build.Tasks.csproj",
+    "modern/BuildResources/Program.cs",
+    "modern/Presentation/NativeWpf/Utils/WindowsUtils.cs",
+    "modern/ThirdParty/NAudio.dll",
+    "tests/PCLLF.Native.Facade.Tests/Program.cs",
+    "scripts/Test-NativeLauncherSmoke.ps1",
+    "scripts/native-smoke/NativeSmokeWin32.cs",
+    "scripts/native-update-inspector/Program.cs",
+    "scripts/Build-NativeRelease.ps1",
+    "scripts/Build-ModernRelease.ps1",
+    ".github/workflows/native-main.yml",
+    "PCL-Living-Fork.Modern.slnx",
+    "scripts/tests/Test-NativeUpgradeQualification.py",
+    "scripts/tests/native-credentials/NativeCredentialChecks.csproj",
+    "scripts/tests/native-credentials/Program.cs",
+    "scripts/tests/Test-NativeBuildCredentials.ps1",
+    "scripts/tests/Test-CSharpCredentialFactories.ps1"
+  ],
+  "packUpdateCases": [
+    {
+      "label": "PCLCS/Minecraft/PackUpdateContracts.cs",
+      "paths": [
+        "PCLCS/Minecraft/PackUpdateContracts.cs"
+      ],
+      "scope": "pack-update-shared",
+      "native": true
+    },
+    {
+      "label": "PCLCS/Minecraft/PackUpdateEngine.Package.cs",
+      "paths": [
+        "PCLCS/Minecraft/PackUpdateEngine.Package.cs"
+      ],
+      "scope": "pack-update-shared",
+      "native": true
+    },
+    {
+      "label": "PCLCS/Minecraft/PackUpdateEngine.Baseline.cs",
+      "paths": [
+        "PCLCS/Minecraft/PackUpdateEngine.Baseline.cs"
+      ],
+      "scope": "pack-update",
+      "native": true
+    },
+    {
+      "label": "PCLCS/Minecraft/PackUpdateEngine.Plan.cs",
+      "paths": [
+        "PCLCS/Minecraft/PackUpdateEngine.Plan.cs"
+      ],
+      "scope": "pack-update",
+      "native": true
+    },
+    {
+      "label": "PCLCS/Minecraft/PackUpdateEngine.Transactions.cs",
+      "paths": [
+        "PCLCS/Minecraft/PackUpdateEngine.Transactions.cs"
+      ],
+      "scope": "pack-update-shared",
+      "native": true
+    },
+    {
+      "label": "PCLCS/Minecraft/PackUpdateFlowContracts.cs",
+      "paths": [
+        "PCLCS/Minecraft/PackUpdateFlowContracts.cs"
+      ],
+      "scope": "pack-update",
+      "native": true
+    },
+    {
+      "label": "PCLCS/Minecraft/PackUpdateFlowEngine.cs",
+      "paths": [
+        "PCLCS/Minecraft/PackUpdateFlowEngine.cs"
+      ],
+      "scope": "pack-update",
+      "native": true
+    },
+    {
+      "label": "PCLCS/Minecraft/PackUpdateFlowEngine.Execute.cs",
+      "paths": [
+        "PCLCS/Minecraft/PackUpdateFlowEngine.Execute.cs"
+      ],
+      "scope": "pack-update",
+      "native": true
+    },
+    {
+      "label": "PCLLF.WPF.Core/Modpacks/ModpackUpdatePreviewController.cs",
+      "paths": [
+        "PCLLF.WPF.Core/Modpacks/ModpackUpdatePreviewController.cs"
+      ],
+      "scope": "pack-update",
+      "native": true
+    },
+    {
+      "label": "tests/PCLLF.Migration.Tests/PackUpdateThreeWayTests.cs",
+      "paths": [
+        "tests/PCLLF.Migration.Tests/PackUpdateThreeWayTests.cs"
+      ],
+      "scope": "pack-update-tests",
+      "native": false
+    },
+    {
+      "label": "tests/PCLLF.Migration.Tests/PackUpdateMetadataTests.cs",
+      "paths": [
+        "tests/PCLLF.Migration.Tests/PackUpdateMetadataTests.cs"
+      ],
+      "scope": "pack-update-tests",
+      "native": false
+    },
+    {
+      "label": "PCLCS/Minecraft/PackUpdateModInspection.cs",
+      "paths": [
+        "PCLCS/Minecraft/PackUpdateModInspection.cs"
+      ],
+      "scope": "pack-update-metadata",
+      "native": true
+    },
+    {
+      "label": "PCLCS/Minecraft/ModDependencyInspection.Archives.cs",
+      "paths": [
+        "PCLCS/Minecraft/ModDependencyInspection.Archives.cs"
+      ],
+      "scope": "pack-update-metadata",
+      "native": true
+    },
+    {
+      "label": "PCLCS/Minecraft/ModDependencyInspection.Contracts.cs",
+      "paths": [
+        "PCLCS/Minecraft/ModDependencyInspection.Contracts.cs"
+      ],
+      "scope": "pack-update-metadata",
+      "native": true
+    },
+    {
+      "label": "PCLCS/Minecraft/ModDependencyInspection.Resolution.cs",
+      "paths": [
+        "PCLCS/Minecraft/ModDependencyInspection.Resolution.cs"
+      ],
+      "scope": "pack-update-metadata",
+      "native": true
+    },
+    {
+      "label": "PCLCS/Minecraft/ModDependencyVersions.cs",
+      "paths": [
+        "PCLCS/Minecraft/ModDependencyVersions.cs"
+      ],
+      "scope": "pack-update-metadata",
+      "native": true
+    },
+    {
+      "label": "combined engine and metadata changes select a union, without duplicate groups",
+      "paths": [
+        "PCLCS/Minecraft/PackUpdateEngine.Plan.cs",
+        "PCLCS/Minecraft/PackUpdateModInspection.cs",
+        "tests/PCLLF.Migration.Tests/PackUpdateThreeWayTests.cs"
+      ],
+      "scope": "pack-update-metadata",
+      "native": true
+    },
+    {
+      "label": "unclassified future pack policy keeps the complete fallback",
+      "paths": [
+        "PCLCS/Minecraft/PackUpdateEngine.FutureShared.cs"
+      ],
+      "scope": "complete",
+      "native": true
+    }
+  ]
+}

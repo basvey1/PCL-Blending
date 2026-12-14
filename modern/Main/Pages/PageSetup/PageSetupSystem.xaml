@@ -1,0 +1,168 @@
+<local:GlassWorkspacePage
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:PCL"
+    xmlns:glass="clr-namespace:PCLLF.Wpf.Glass;assembly=PCLLF.WPF.Core" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+    mc:Ignorable="d" x:Class="PCL.PageSetupSystem"
+   >
+    <!-- Settings rows: title and a one-line explanation on the left, the control on the right (GlassSettingRows.cs). -->
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" x:Name="PanBack" Style="{DynamicResource GlassPresentationScrollViewer}">
+        <StackPanel x:Name="PanMain" Margin="25,10">
+            <local:GlassSettingGroup x:Name="GroupDownload" Title="下载" Margin="0,15,0,22">
+                <local:GlassSettingItem Title="文件下载源" Description="下载游戏文件时使用的服务器。">
+                    <ComboBox Style="{DynamicResource GlassPresentationComboBox}" x:Name="ComboDownloadSource" local:SettingService.Key="ToolDownloadSource">
+                        <ComboBoxItem Content="尽量使用镜像源" />
+                        <ComboBoxItem Content="优先使用官方源，在加载缓慢时换用镜像源" IsSelected="True" />
+                        <ComboBoxItem Content="尽量使用官方源" />
+                    </ComboBox>
+                </local:GlassSettingItem>
+                <local:GlassSettingItem Title="版本列表源" Description="获取可安装的游戏版本时使用的服务器。">
+                    <ComboBox Style="{DynamicResource GlassPresentationComboBox}" x:Name="ComboDownloadVersion" local:SettingService.Key="ToolDownloadVersion">
+                        <ComboBoxItem Content="尽量使用镜像源（可能缺少刚刚更新的版本）" />
+                        <ComboBoxItem Content="优先使用官方源，在加载缓慢时换用镜像源" IsSelected="True" />
+                        <ComboBoxItem Content="尽量使用官方源" />
+                    </ComboBox>
+                </local:GlassSettingItem>
+                <local:GlassSettingItem Title="最大线程数" Description="线程越多下载越快，但过高会让下载时卡顿。一般 64 线程已经足够。">
+                    <glass:TrackDragSlider Style="{DynamicResource GlassPresentationSlider}" x:Name="SliderDownloadThread" local:SettingService.Key="ToolDownloadThread" Maximum="255" Value="63" />
+                </local:GlassSettingItem>
+                <local:GlassSettingItem Title="速度限制" Description="限制下载速度，避免其他联网程序卡住。">
+                    <glass:TrackDragSlider Style="{DynamicResource GlassPresentationSlider}" x:Name="SliderDownloadSpeed" local:SettingService.Key="ToolDownloadSpeed" Maximum="42" Value="42" />
+                </local:GlassSettingItem>
+                <local:GlassSettingItem Title="下载目标文件夹" Description="在 启动 → 版本选择 → 文件夹列表 中更改。在文件夹或游戏版本上右键即可打开对应文件夹。" />
+            </local:GlassSettingGroup>
+
+            <local:GlassSettingGroup x:Name="CardBackupSettings" Title="世界备份与环境还原点">
+                <local:GlassSettingItem Title="自动备份存档" Description="正常退出游戏或更新 Minecraft 前自动备份世界。这是全局默认，实例可以单独设置。">
+                    <CheckBox Style="{DynamicResource GlassPresentationSwitch}" x:Name="CheckWorldBackupAuto" local:SettingService.Key="LaunchWorldBackupAutoEnabled" />
+                </local:GlassSettingItem>
+                <local:GlassSettingItem Title="存档备份保留策略" Description="只限制自动备份的数量，手动备份不计入。">
+                    <ComboBox Style="{DynamicResource GlassPresentationComboBox}" x:Name="ComboWorldBackupRetention" SelectionChanged="WorldBackupRetentionChanged">
+                        <ComboBoxItem Content="全部保留" />
+                        <ComboBoxItem Content="保留最近若干份" />
+                    </ComboBox>
+                </local:GlassSettingItem>
+                <local:GlassSettingItem x:Name="PanWorldBackupRetentionCount" Title="保留份数" Description="每个世界保留的自动备份数量，范围 1 到 50。">
+                    <StackPanel Orientation="Horizontal">
+                        <glass:GlassValidatedTextBox Style="{DynamicResource GlassPresentationTextBox}" x:Name="TextWorldBackupRetention" Width="72" MaxLength="2" Text="5" local:SettingService.Key="LaunchWorldBackupRetention">
+                            <glass:GlassValidatedTextBox.ValidateRules><local:ValidateInteger Min="1" Max="50" /></glass:GlassValidatedTextBox.ValidateRules>
+                        </glass:GlassValidatedTextBox>
+                        <TextBlock Text="份" VerticalAlignment="Center" Margin="10,0,0,0" Foreground="{DynamicResource GlassPresentationSecondary}" />
+                    </StackPanel>
+                </local:GlassSettingItem>
+                <local:GlassSettingItem Title="自动创建还原点" Description="启动游戏或修改环境前记录一个还原点。这是全局默认，实例可以单独设置。">
+                    <CheckBox Style="{DynamicResource GlassPresentationSwitch}" x:Name="CheckHistoryAutoCreate" local:SettingService.Key="LaunchEnvironmentHistoryAutoEnabled" />
+                </local:GlassSettingItem>
+                <local:GlassSettingItem Title="还原点保留策略" Description="只限制自动还原点的数量，手动还原点不计入。">
+                    <ComboBox Style="{DynamicResource GlassPresentationComboBox}" x:Name="ComboHistoryRetention" SelectionChanged="HistoryRetentionChanged">
+                        <ComboBoxItem Content="全部保留" />
+                        <ComboBoxItem Content="保留最近若干份" />
+                    </ComboBox>
+                </local:GlassSettingItem>
+                <local:GlassSettingItem x:Name="PanHistoryRetentionCount" Title="保留个数" Description="每个实例保留的自动还原点数量，范围 1 到 100。">
+                    <StackPanel Orientation="Horizontal">
+                        <glass:GlassValidatedTextBox Style="{DynamicResource GlassPresentationTextBox}" x:Name="TextHistoryRetention" Width="72" MaxLength="3" Text="10" local:SettingService.Key="LaunchEnvironmentHistoryRetention">
+                            <glass:GlassValidatedTextBox.ValidateRules><local:ValidateInteger Min="1" Max="100" /></glass:GlassValidatedTextBox.ValidateRules>
+                        </glass:GlassValidatedTextBox>
+                        <TextBlock Text="个" VerticalAlignment="Center" Margin="10,0,0,0" Foreground="{DynamicResource GlassPresentationSecondary}" />
+                    </StackPanel>
+                </local:GlassSettingItem>
+                <local:GlassSettingItem Title="存储位置" Description="世界备份和环境还原点实际存放的文件夹。">
+                    <Button Style="{DynamicResource GlassPresentationButton}" x:Name="BtnBackupStorageOpen" Content="打开文件夹" Click="BtnBackupStorageOpen_Click" />
+                    <local:GlassSettingItem.Extra>
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <glass:GlassValidatedTextBox Style="{DynamicResource GlassPresentationTextBox}" x:Name="TextBackupStoragePath" IsReadOnly="True" />
+                                <Button Style="{DynamicResource GlassPresentationButton}" x:Name="BtnBackupStorageChoose" Content="更改" Grid.Column="1" Margin="8,0,0,0" Click="BtnBackupStorageChoose_Click" />
+                            </Grid>
+                            <TextBlock x:Name="LabBackupStorageStatus" TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource GlassPresentationSecondary}" Margin="2,8,0,0" Visibility="Collapsed" />
+                        </StackPanel>
+                    </local:GlassSettingItem.Extra>
+                </local:GlassSettingItem>
+            </local:GlassSettingGroup>
+
+            <local:GlassSettingGroup x:Name="GroupCommunity" Title="社区资源">
+                <local:GlassSettingItem Title="下载前检查 Mod 兼容性" Description="将候选 Mod 与目标实例中已启用的 Mod 一起核对，并跳过冲突项。关闭后仍核对游戏版本和加载器。">
+                    <CheckBox Style="{DynamicResource GlassPresentationSwitch}" x:Name="CheckModDownloadCompatibility" local:SettingService.Key="ToolDownloadModCompatibility" />
+                </local:GlassSettingItem>
+                <local:GlassSettingItem Title="下载 Mod 时检查前置" Description="下载前检查缺失的必需前置及兼容版本。启动前的依赖检查使用独立设置。">
+                    <CheckBox Style="{DynamicResource GlassPresentationSwitch}" x:Name="CheckModDownloadDependencies" local:SettingService.Key="ToolDownloadModDependencies" />
+                </local:GlassSettingItem>
+                <local:GlassSettingItem Title="自动下载必需前置" Description="匹配到兼容前置后直接下载并安装。无法确认兼容性时仍会提示。">
+                    <CheckBox Style="{DynamicResource GlassPresentationSwitch}" x:Name="CheckModDownloadDependenciesSkipConfirmation"
+                              local:SettingService.Key="ToolDownloadModDependenciesSkipConfirmation" IsEnabled="{Binding IsChecked, ElementName=CheckModDownloadDependencies}" />
+                </local:GlassSettingItem>
+                <local:GlassSettingItem Title="资源来源" Description="获取 Mod、整合包等社区资源时使用的服务器。">
+                    <ComboBox Style="{DynamicResource GlassPresentationComboBox}" x:Name="ComboDownloadMod" local:SettingService.Key="ToolDownloadMod">
+                        <ComboBoxItem Content="尽量使用镜像源（可能缺少刚刚更新的版本）" />
+                        <ComboBoxItem Content="仅在官方源加载缓慢时改用镜像源" />
+                        <ComboBoxItem Content="尽量使用官方源" IsSelected="True" />
+                    </ComboBox>
+                </local:GlassSettingItem>
+                <local:GlassSettingItem Title="文件名格式" Description="下载社区资源时默认使用的文件名。">
+                    <ComboBox Style="{DynamicResource GlassPresentationComboBox}" x:Name="ComboDownloadTranslateV2" local:SettingService.Key="ToolDownloadTranslateV2">
+                        <ComboBoxItem Content="【机械动力】create-1.21.1-6.0.4" />
+                        <ComboBoxItem Content="[机械动力] create-1.21.1-6.0.4" IsSelected="True" />
+                        <ComboBoxItem Content="机械动力-create-1.21.1-6.0.4" />
+                        <ComboBoxItem Content="create-1.21.1-6.0.4-机械动力" />
+                        <ComboBoxItem Content="create-1.21.1-6.0.4" />
+                    </ComboBox>
+                </local:GlassSettingItem>
+                <local:GlassSettingItem Title="Mod 列表显示" Description="Mod 管理页中每一项的标题和详情显示什么。">
+                    <ComboBox Style="{DynamicResource GlassPresentationComboBox}" x:Name="ComboModLocalNameStyle" local:SettingService.Key="ToolModLocalNameStyle">
+                        <ComboBoxItem Content="标题显示译名，详情显示文件名" IsSelected="True" />
+                        <ComboBoxItem Content="标题显示文件名，详情显示译名" />
+                    </ComboBox>
+                </local:GlassSettingItem>
+            </local:GlassSettingGroup>
+
+            <local:GlassSettingGroup x:Name="GroupAccessibility" Title="辅助功能">
+                <local:GlassSettingItem Title="游戏语言自动设为中文" Description="首次启动游戏时把语言设置为简体中文。">
+                    <CheckBox Style="{DynamicResource GlassPresentationSwitch}" x:Name="CheckHelpChinese" local:SettingService.Key="ToolHelpChinese" />
+                </local:GlassSettingItem>
+                <local:GlassSettingItem Title="模组更新提醒" Description="在实例管理的模组页显示可用更新的提醒。">
+                    <CheckBox Style="{DynamicResource GlassPresentationSwitch}" x:Name="CheckModUpdateBanner" local:SettingService.Key="UiShowModUpdateBanner" />
+                </local:GlassSettingItem>
+            </local:GlassSettingGroup>
+
+            <local:GlassSettingGroup x:Name="GroupLauncher" Title="启动器">
+                <local:GlassSettingItem Title="启动器公告" Description="预留的公告显示偏好，当前版本暂未接入联网公告。">
+                    <ComboBox Style="{DynamicResource GlassPresentationComboBox}" x:Name="ComboSystemActivity" local:SettingService.Key="SystemSystemActivity">
+                        <ComboBoxItem Content="显示所有公告"/><ComboBoxItem Content="仅在有重要通知时显示公告"/><ComboBoxItem Content="关闭所有公告"/>
+                    </ComboBox>
+                </local:GlassSettingItem>
+                <local:GlassSettingItem Title="缓存文件夹" Description="留空则使用默认位置，重启启动器后生效。">
+                    <glass:GlassValidatedTextBox Style="{DynamicResource GlassPresentationTextBox}" x:Name="TextSystemCache" local:SettingService.Key="SystemSystemCache">
+                        <glass:GlassValidatedTextBox.ValidateRules><local:ValidateNullable/><local:ValidateFolderPath UseMinecraftCharCheck="False"/></glass:GlassValidatedTextBox.ValidateRules>
+                    </glass:GlassValidatedTextBox>
+                </local:GlassSettingItem>
+                <local:GlassSettingItem Title="设置文件" Description="导出当前设置以便备份或迁移，或从文件导入。">
+                    <StackPanel Orientation="Horizontal">
+                        <Button Style="{DynamicResource GlassPresentationButton}" x:Name="BtnSystemSettingExp" Content="导出设置" Margin="0,0,8,0"/>
+                        <Button Style="{DynamicResource GlassPresentationButton}" x:Name="BtnSystemSettingImp" Content="导入设置"/>
+                    </StackPanel>
+                </local:GlassSettingItem>
+                <local:GlassSettingItem x:Name="LabModpackMode" Title="整合包模式" Description="只显示当前整合包的实例和相关设置。" Visibility="Collapsed">
+                    <CheckBox Style="{DynamicResource GlassPresentationSwitch}" x:Name="CheckModpackMode" Visibility="Collapsed"/>
+                </local:GlassSettingItem>
+            </local:GlassSettingGroup>
+
+            <local:GlassSettingGroup x:Name="CardDebug" Title="调试选项" IsCollapsible="True">
+                <local:GlassSettingItem x:Name="PanDebugAnim" Title="动画速度" Description="调整界面动画的播放速度。">
+                    <glass:TrackDragSlider Style="{DynamicResource GlassPresentationSlider}" x:Name="SliderDebugAnim" local:SettingService.Key="SystemDebugAnim" Maximum="30" />
+                </local:GlassSettingItem>
+                <local:GlassSettingItem Title="调试模式" Description="显示调试信息和更详细的错误信息，会略微降低启动器性能。">
+                    <CheckBox Style="{DynamicResource GlassPresentationSwitch}" x:Name="CheckDebugMode" local:SettingService.Key="SystemDebugMode" />
+                </local:GlassSettingItem>
+                <local:GlassSettingItem Title="下载时不复制已有文件" Description="不从其他 Minecraft 文件夹复制相同文件，而是重新下载。只建议在测试下载速度时开启。">
+                    <CheckBox Style="{DynamicResource GlassPresentationSwitch}" x:Name="CheckDebugSkipCopy" local:SettingService.Key="SystemDebugSkipCopy" />
+                </local:GlassSettingItem>
+                <local:GlassSettingItem Title="添加延迟" Description="在各个环节加入随机延迟，用于测试加载逻辑。会严重影响使用，非调试请勿开启。">
+                    <CheckBox Style="{DynamicResource GlassPresentationSwitch}" x:Name="CheckDebugDelay" local:SettingService.Key="SystemDebugDelay" />
+                </local:GlassSettingItem>
+            </local:GlassSettingGroup>
+        </StackPanel>
+    </ScrollViewer>
+</local:GlassWorkspacePage>

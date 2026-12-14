@@ -1,0 +1,315 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Existing Windows/WPF controllers and platform services; business engines live in Core. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <OutputType>Library</OutputType>
+    <AssemblyName>PCLLF.Classic.WPF.Core</AssemblyName>
+    <RootNamespace>PCLCS</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Configurations>Debug;Release;Snapshot</Configurations>
+    <Deterministic>true</Deterministic>
+    <LangVersion>13.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultPageItems>false</EnableDefaultPageItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../modern/Core/PCLLF.Core.csproj" />
+    <Reference Include="Imazen.WebP">
+      <HintPath>../../Plain Craft Launcher 2/Resources/Imazen.WebP.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="System.IO" />
+    <Using Include="System.Net.Http" />
+    <Using Include="System.Diagnostics.CodeAnalysis" />
+    <Using Include="System.Collections" />
+    <Using Include="System.Collections.Generic" />
+    <Using Include="System.Collections.Concurrent" />
+    <Using Include="System.Text" />
+    <Using Include="System.Text.RegularExpressions" />
+    <Using Include="System.Net" />
+    <Using Include="System.Runtime.CompilerServices" />
+    <Using Include="System.Runtime.InteropServices" />
+    <Using Include="Newtonsoft.Json" />
+    <Using Include="Newtonsoft.Json.Linq" />
+    <Using Include="MeloongCore" />
+    <Using Include="MeloongCore.Extensions" />
+  </ItemGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <DefineConstants>$(DefineConstants);SNAPSHOT</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Snapshot|AnyCPU'">
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Downloads/DownloadInstallPageComponents.cs" />
+    <Compile Include="Downloads/DownloadInstallPageContracts.cs" />
+    <Compile Include="Downloads/DownloadInstallPageController.cs" />
+    <Compile Include="Downloads/DownloadInstallPageRules.cs" />
+    <Compile Include="Downloads/DownloadInstallPageVanilla.cs" />
+    <Compile Include="Downloads/DownloadModifyPageContracts.cs" />
+    <Compile Include="Downloads/DownloadModifyPageController.cs" />
+    <Compile Include="../../PCLLF.WPF.Core/Downloads/DownloadModifyPageInstall.cs">
+      <Link>Downloads/DownloadModifyPageInstall.cs</Link>
+    </Compile>
+    <Compile Include="Downloads/DownloadModifyPageSelection.cs" />
+    <Compile Include="Downloads/DownloadModifyPageWorker.cs" />
+    <Compile Include="../../PCLLF.WPF.Core/Downloads/DownloadNavigationController.cs">
+      <Link>Downloads/DownloadNavigationController.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Downloads/DownloadPageAnimationHost.cs">
+      <Link>Downloads/DownloadPageAnimationHost.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Downloads/MinecraftInstallMenuContracts.cs">
+      <Link>Downloads/MinecraftInstallMenuContracts.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Downloads/MinecraftInstallMenuController.cs">
+      <Link>Downloads/MinecraftInstallMenuController.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Downloads/MinecraftInstallMenuWiki.cs">
+      <Link>Downloads/MinecraftInstallMenuWiki.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Events/CustomEventContracts.cs">
+      <Link>Events/CustomEventContracts.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Events/CustomEventController.cs">
+      <Link>Events/CustomEventController.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Events/CustomEventObjects.cs">
+      <Link>Events/CustomEventObjects.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Events/CustomEventPaths.cs">
+      <Link>Events/CustomEventPaths.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Glass/BlockCurveLoader.cs">
+      <Link>Glass/BlockCurveLoader.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Glass/GlassBackdropRecovery.cs">
+      <Link>Glass/GlassBackdropRecovery.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Glass/GlassCompositionHost.cs">
+      <Link>Glass/GlassCompositionHost.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Glass/GlassDesktopComposition.cs">
+      <Link>Glass/GlassDesktopComposition.cs</Link>
+    </Compile>
+    <Compile Include="Glass/GlassMaterial.cs" />
+    <Compile Include="../../PCLLF.WPF.Core/Glass/GlassPopupBackdrop.cs">
+      <Link>Glass/GlassPopupBackdrop.cs</Link>
+    </Compile>
+    <Compile Include="Glass/GlassSurface.cs" />
+    <Compile Include="../../PCLLF.WPF.Core/Glass/GlassWindowBackdrop.cs">
+      <Link>Glass/GlassWindowBackdrop.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Glass/GlassWindowCloakWatch.cs">
+      <Link>Glass/GlassWindowCloakWatch.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Glass/GlassWindowRegionClip.cs">
+      <Link>Glass/GlassWindowRegionClip.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Glass/GlassWin10AccentHost.cs">
+      <Link>Glass/GlassWin10AccentHost.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Glass/LiveVideoFrost.cs">
+      <Link>Glass/LiveVideoFrost.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Glass/MediaFoundationVideoReader.cs">
+      <Link>Glass/MediaFoundationVideoReader.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Glass/ScrollEdgeFade.cs">
+      <Link>Glass/ScrollEdgeFade.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Glass/TrackDragSlider.cs">
+      <Link>Glass/TrackDragSlider.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Glass/VideoWallpaperPlayback.cs">
+      <Link>Glass/VideoWallpaperPlayback.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Glass/VideoWallpaperBuffers.cs">
+      <Link>Glass/VideoWallpaperBuffers.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Glass/VideoWallpaperSampler.cs">
+      <Link>Glass/VideoWallpaperSampler.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Glass/WallpaperBlurCache.cs">
+      <Link>Glass/WallpaperBlurCache.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Glass/WallpaperImageDecoder.cs">
+      <Link>Glass/WallpaperImageDecoder.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Glass/WallpaperPopupContext.cs">
+      <Link>Glass/WallpaperPopupContext.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Imaging/LegacyBitmap.cs">
+      <Link>Imaging/LegacyBitmap.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Imaging/LegacyBitmapHost.cs">
+      <Link>Imaging/LegacyBitmapHost.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Instances/EnvironmentHistoryPageController.cs">
+      <Link>Instances/EnvironmentHistoryPageController.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Instances/EnvironmentHistoryPagePointPresenter.cs">
+      <Link>Instances/EnvironmentHistoryPagePointPresenter.cs</Link>
+    </Compile>
+    <Compile Include="Instances/FolderSelectionPageController.cs" />
+    <Compile Include="../../PCLLF.WPF.Core/Instances/FolderSelectionPageMenus.cs">
+      <Link>Instances/FolderSelectionPageMenus.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Instances/InstanceClonePageController.cs">
+      <Link>Instances/InstanceClonePageController.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Instances/InstanceCloneSelectionPresenter.cs">
+      <Link>Instances/InstanceCloneSelectionPresenter.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Instances/InstanceComponentsController.cs">
+      <Link>Instances/InstanceComponentsController.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Instances/InstanceDeletionOperation.cs">
+      <Link>Instances/InstanceDeletionOperation.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Instances/InstanceModDisabledController.cs">
+      <Link>Instances/InstanceModDisabledController.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Instances/InstanceNavigationContracts.cs">
+      <Link>Instances/InstanceNavigationContracts.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Instances/InstanceNavigationController.cs">
+      <Link>Instances/InstanceNavigationController.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Instances/InstanceOverallPageContracts.cs">
+      <Link>Instances/InstanceOverallPageContracts.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Instances/InstanceOverallPageController.cs">
+      <Link>Instances/InstanceOverallPageController.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Instances/InstanceRamDisplayController.cs">
+      <Link>Instances/InstanceRamDisplayController.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Instances/InstanceSelectionPageController.cs">
+      <Link>Instances/InstanceSelectionPageController.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Instances/InstanceSettingsContracts.cs">
+      <Link>Instances/InstanceSettingsContracts.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Instances/InstanceSettingsController.cs">
+      <Link>Instances/InstanceSettingsController.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Instances/InstanceSettingsRules.cs">
+      <Link>Instances/InstanceSettingsRules.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Instances/InstanceSidebarContext.cs">
+      <Link>Instances/InstanceSidebarContext.cs</Link>
+    </Compile>
+    <Compile Include="Instances/KeybindingPageController.cs" />
+    <Compile Include="../../PCLLF.WPF.Core/Instances/RecentWorldPageController.cs">
+      <Link>Instances/RecentWorldPageController.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Instances/RecentWorldQuickPlay.cs">
+      <Link>Instances/RecentWorldQuickPlay.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Instances/SelectionPageContracts.cs">
+      <Link>Instances/SelectionPageContracts.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/ModDependencies/ModDependencyCheckContracts.cs">
+      <Link>ModDependencies/ModDependencyCheckContracts.cs</Link>
+    </Compile>
+    <Compile Include="ModDependencies/ModDependencyCheckViewController.cs" />
+    <Compile Include="../../PCLLF.WPF.Core/ModDependencies/ModDependencyGraphContracts.cs">
+      <Link>ModDependencies/ModDependencyGraphContracts.cs</Link>
+    </Compile>
+    <Compile Include="ModDependencies/ModDependencyGraphController.cs" />
+    <Compile Include="ModDependencies/ModDependencyGraphRenderer.cs" />
+    <Compile Include="../../PCLLF.WPF.Core/ModDependencies/ModDependencyIconFiles.cs">
+      <Link>ModDependencies/ModDependencyIconFiles.cs</Link>
+    </Compile>
+    <Compile Include="ModDependencies/ModDependencyImpactViewController.cs" />
+    <Compile Include="Modpacks/ModpackDialogController.cs" />
+    <Compile Include="Modpacks/ModpackExportPageContracts.cs" />
+    <Compile Include="../../PCLLF.WPF.Core/Modpacks/ModpackExportPageController.Config.cs">
+      <Link>Modpacks/ModpackExportPageController.Config.cs</Link>
+    </Compile>
+    <Compile Include="Modpacks/ModpackExportPageController.cs" />
+    <Compile Include="../../PCLLF.WPF.Core/Modpacks/ModpackModeContracts.cs">
+      <Link>Modpacks/ModpackModeContracts.cs</Link>
+    </Compile>
+    <Compile Include="Modpacks/ModpackModeController.cs" />
+    <Compile Include="Modpacks/ModpackSetupPageController.cs" />
+    <Compile Include="../../PCLLF.WPF.Core/Modpacks/ModpackUpdatePreviewController.cs">
+      <Link>Modpacks/ModpackUpdatePreviewController.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Modpacks/ModpackUpdatePreviewIcons.cs">
+      <Link>Modpacks/ModpackUpdatePreviewIcons.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Modpacks/ModpackVersionSelectController.cs">
+      <Link>Modpacks/ModpackVersionSelectController.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Motion/MotionAssemblyInfo.cs">
+      <Link>Motion/MotionAssemblyInfo.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Motion/PressFeedback.cs">
+      <Link>Motion/PressFeedback.cs</Link>
+    </Compile>
+    <Compile Include="Motion/SmoothScroll.cs" />
+    <Compile Include="../../PCLLF.WPF.Core/Motion/SpringMotion.cs">
+      <Link>Motion/SpringMotion.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Motion/SpringValue.cs">
+      <Link>Motion/SpringValue.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Motion/StaggeredEntrance.cs">
+      <Link>Motion/StaggeredEntrance.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Motion/ToggleFeedback.cs">
+      <Link>Motion/ToggleFeedback.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Resources/InstanceResourceImages.cs">
+      <Link>Resources/InstanceResourceImages.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Resources/ResourceDetailPageContracts.cs">
+      <Link>Resources/ResourceDetailPageContracts.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Resources/ResourceDetailPageController.cs">
+      <Link>Resources/ResourceDetailPageController.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Resources/ResourceDetailPageDownloads.cs">
+      <Link>Resources/ResourceDetailPageDownloads.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Resources/ResourceItemContracts.cs">
+      <Link>Resources/ResourceItemContracts.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Resources/ResourceItemController.cs">
+      <Link>Resources/ResourceItemController.cs</Link>
+    </Compile>
+    <Compile Include="Resources/ResourcePageContracts.cs" />
+    <Compile Include="Resources/ResourcePageController.Backups.cs" />
+    <Compile Include="Resources/ResourcePageController.cs" />
+    <Compile Include="Resources/ResourcePageController.Toolbar.cs" />
+    <Compile Include="../../PCLLF.WPF.Core/Resources/ResourceSearchPageContracts.cs">
+      <Link>Resources/ResourceSearchPageContracts.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Resources/ResourceSearchPageController.cs">
+      <Link>Resources/ResourceSearchPageController.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Resources/ResourceThumbnailController.cs">
+      <Link>Resources/ResourceThumbnailController.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Settings/BackupStorageRegistryStore.cs">
+      <Link>Settings/BackupStorageRegistryStore.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Settings/LegacySettingsBindingController.cs">
+      <Link>Settings/LegacySettingsBindingController.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Settings/LegacySettingsRegistryStore.cs">
+      <Link>Settings/LegacySettingsRegistryStore.cs</Link>
+    </Compile>
+    <Compile Include="../../PCLLF.WPF.Core/Toolbox/LegacyNativeMemoryOptimizer.cs">
+      <Link>Toolbox/LegacyNativeMemoryOptimizer.cs</Link>
+    </Compile>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,1101 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <CETCompat>false</CETCompat>
+    <OutputType>Library</OutputType>
+    <AssemblyName>PCLLF.Classic</AssemblyName>
+    <RootNamespace>PCL</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultPageItems>false</EnableDefaultPageItems>
+    <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <Nullable>disable</Nullable>
+    <LangVersion>14.0</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Configurations>Debug;Release;Snapshot</Configurations>
+    <EnableLegacyLink>false</EnableLegacyLink>
+    <DefineConstants Condition="'$(EnableLegacyLink)' == 'true'">$(DefineConstants);LEGACY_LINK</DefineConstants>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <ApplicationManifest>../../../modern/Main/app.manifest</ApplicationManifest>
+    <ApplicationIcon>../../../modern/Main/Images/Branding/PCL-Blending.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(LFOfficialRelease)' == 'true'">
+    <DefineConstants>$(DefineConstants);OFFICIAL_RELEASE</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <DefineConstants>$(DefineConstants);SNAPSHOT</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DefineConstants>$(DefineConstants);RELEASE</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Snapshot'">
+    <DefineConstants>$(DefineConstants);SNAPSHOT</DefineConstants>
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+  <!-- Main-only generated C# credential source/intermediate; before other build imports. -->
+  <Import Project="../../../modern/Main/CredentialBuild.targets" />
+  <ItemGroup>
+    <ProjectReference Include="../../../modern/Core/PCLLF.Core.csproj" />
+    <ProjectReference Include="../../../SchematicKit/SchematicKit.csproj" />
+    <ProjectReference Include="../../PCLLF.WPF.Core/PCLLF.Classic.WPF.Core.csproj" />
+    <ProjectReference Include="../Presentation/PCLLF.Classic.Presentation.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Application/JavaRuntimeDownloads.cs" />
+    <Compile Include="../../../modern/Main/Application/MinecraftLaunchLogWindow.cs" Link="Application/MinecraftLaunchLogWindow.cs" />
+    <Compile Include="../../../modern/Main/Application/LaunchLogLines.cs" Link="Application/LaunchLogLines.cs" />
+    <Compile Include="../../../modern/Main/Application/LaunchLogSelection.cs" Link="Application/LaunchLogSelection.cs" />
+    <Compile Include="../../../modern/Main/Application/GameResourceMonitor.cs" Link="Application/GameResourceMonitor.cs" />
+    <Compile Include="Application/MinecraftLaunchLogWindow.Classic.cs" />
+    <Compile Include="Application/LauncherApplicationServices.cs" />
+    <Compile Include="../../../modern/Main/Application/LocalSkinLaunchSupport.cs">
+      <Link>Application/LocalSkinLaunchSupport.cs</Link>
+    </Compile>
+    <Compile Include="Application/SkinLibraryApplicationService.cs" />
+    <Compile Include="../../../modern/Main/Application/TerracottaComponent.cs">
+      <Link>Application/TerracottaComponent.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Main/Application/TerracottaConnection.cs">
+      <Link>Application/TerracottaConnection.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Main/Application/TerracottaUpdates.cs">
+      <Link>Application/TerracottaUpdates.cs</Link>
+    </Compile>
+    <Compile Include="Glass/GlassAccountPanel.cs" />
+    <Compile Include="Glass/GlassAccountWorkspace.cs" />
+    <Compile Include="Glass/GlassActionMenu.cs" />
+    <Compile Include="Glass/GlassAudioVisualizer.cs" />
+    <Compile Include="Glass/GlassClientUiPolicy.cs" />
+    <Compile Include="Glass/GlassCommandChrome.cs" />
+    <Compile Include="Glass/GlassContextNavigation.cs" />
+    <Compile Include="../../../modern/Main/Glass/GlassCrashBanner.cs">
+      <Link>Glass/GlassCrashBanner.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Main/Glass/GlassExpandMotion.cs">
+      <Link>Glass/GlassExpandMotion.cs</Link>
+    </Compile>
+    <Compile Include="Glass/GlassExtraButtonAdapter.cs" />
+    <Compile Include="Glass/GlassLauncherView.xaml.cs" />
+    <Compile Include="Glass/GlassLauncherViewState.cs" />
+    <Compile Include="Glass/GlassModalEffects.cs" />
+    <Compile Include="Glass/GlassModalState.cs" />
+    <Compile Include="../../../modern/Main/Glass/GlassMusicCapsule.cs">
+      <Link>Glass/GlassMusicCapsule.cs</Link>
+    </Compile>
+    <Compile Include="Glass/GlassPresentation.Controls.cs" />
+    <Compile Include="Glass/GlassPresentation.cs" />
+    <Compile Include="Glass/GlassPresentation.Documents.cs" />
+    <Compile Include="Glass/GlassPresentation.Java.cs" />
+    <Compile Include="Glass/GlassPresentation.Layout.cs" />
+    <Compile Include="Glass/GlassPresentation.Lobby.cs" />
+    <Compile Include="Glass/GlassPresentation.LobbyUpdates.cs" />
+    <Compile Include="Glass/GlassPresentation.Memory.cs" />
+    <Compile Include="Glass/GlassPresentation.Music.cs" />
+    <Compile Include="Glass/GlassPresentation.Resources.cs" />
+    <Compile Include="Glass/GlassPresentation.Tasks.cs" />
+    <Compile Include="Glass/GlassPresentation.Update.cs" />
+    <Compile Include="Glass/GlassResourceInfo.cs" />
+    <Compile Include="Glass/GlassSceneFrost.cs" />
+    <Compile Include="Glass/GlassShellIntegration.cs" />
+    <Compile Include="Glass/GlassShellRuntime.cs" />
+    <Compile Include="../../../modern/Main/Glass/GlassSkinHead.cs">
+      <Link>Glass/GlassSkinHead.cs</Link>
+    </Compile>
+    <Compile Include="Glass/GlassSkinLibrary.cs" />
+    <Compile Include="../../../modern/Main/Glass/GlassSkinRender.cs">
+      <Link>Glass/GlassSkinRender.cs</Link>
+    </Compile>
+    <Compile Include="Glass/GlassSkinSites.cs" />
+    <Compile Include="Glass/GlassStartupPreload.cs" />
+    <Compile Include="Glass/GlassStatusGlyph.cs" />
+    <Compile Include="../../../modern/Main/Glass/GlassTideProgress.cs">
+      <Link>Glass/GlassTideProgress.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Main/Glass/GlassPerformance.cs">
+      <Link>Glass/GlassPerformance.cs</Link>
+    </Compile>
+    <Compile Include="Glass/GlassToastHost.cs" />
+    <Compile Include="../../../modern/Main/Glass/GlassVideoWallpaper.cs">
+      <Link>Glass/GlassVideoWallpaper.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Main/Glass/GlassWallpaperSettingRow.cs">
+      <Link>Glass/GlassWallpaperSettingRow.cs</Link>
+    </Compile>
+    <Compile Include="Glass/TerracottaLobbyPage.cs" />
+    <Compile Include="FormMain.Glass.cs" />
+    <Page Include="Glass/GlassLauncherView.xaml">
+      <Link>Glass/GlassLauncherView.xaml</Link>
+    </Page>
+    <Page Include="Glass/GlassPresentationResources.xaml">
+      <Link>Glass/GlassPresentationResources.xaml</Link>
+    </Page>
+    <Page Include="Images/Branding/PCLLF.Logo.xaml">
+      <Link>Images/Branding/PCLLF.Logo.xaml</Link>
+    </Page>
+    <Compile Include="Controls/Behaviors/ClipboardInterceptor.cs" />
+    <Compile Include="Controls/Behaviors/Interfaces.cs" />
+    <Compile Include="Controls/Behaviors/LazyLoadBehavior.cs" />
+    <Compile Include="Controls/MyComboBox.cs" />
+    <Compile Include="Controls/MyComboBoxItem.cs" />
+    <Compile Include="Controls/MyCard.cs" />
+    <Compile Include="Controls/MyExtraTextButton.xaml.cs" />
+    <Compile Include="Controls/MyImage.cs" />
+    <Compile Include="Accounts/ClassicAccountPanel.cs" />
+    <Compile Include="Accounts/ClassicAccountsPage.cs" />
+    <Compile Include="Accounts/ClassicAccountOps.cs" />
+    <Compile Include="Accounts/ClassicSkinLibraryView.cs" />
+    <Compile Include="Controls/ClassicGlassBridge.cs" />
+    <Compile Include="Controls/ClassicOverlay.cs" />
+    <Compile Include="Controls/ClassicTerracottaLobbyView.cs" />
+    <Compile Include="Controls/LocalResourceUi.cs" />
+    <Compile Include="Controls/PresentationRuntime.cs" />
+    <Compile Include="Controls/ModDependencyGraphView.cs" />
+    <Compile Include="Controls/ModDependencyIcon.cs" />
+    <Compile Include="Controls/ModDependencyImpactView.cs" />
+    <Compile Include="Controls/ReleaseNotesView.cs" />
+    <Compile Include="Controls/ReleaseNotesPromptView.cs" />
+    <Compile Include="Controls/ModDependencyCheckView.cs" />
+    <Compile Include="Controls/ModpackUpdateViews.cs" />
+    <Compile Include="Controls/MyPageRight.cs" />
+    <Compile Include="Controls/MyPageLeft.cs" />
+    <Compile Include="Controls/MyIconTextButton.xaml.cs" />
+    <Compile Include="Controls/MyVirtualizingElement.cs" />
+    <Compile Include="../../../modern/Main/Modules/Base/PclLogger.cs">
+      <Link>Modules/Base/PclLogger.cs</Link>
+    </Compile>
+    <Compile Include="Modules/Resource/LocalResourceFile.cs" />
+    <Compile Include="Modules/Resource/ResourceProject.cs" />
+    <Compile Include="../../../modern/Main/Modules/Resource/ResourceFavorites.cs">
+      <Link>Modules/Resource/ResourceFavorites.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Main/Modules/Resource/FavoriteModBatch.cs">
+      <Link>Modules/Resource/FavoriteModBatch.cs</Link>
+    </Compile>
+    <Compile Include="Pages/PageFavorites.xaml.cs" />
+    <Compile Include="Modules/Resource/ResourceVersion.cs" />
+    <Compile Include="../../../modern/Main/Modules/Resource/ResourceSearcher.cs">
+      <Link>Modules/Resource/ResourceSearcher.cs</Link>
+    </Compile>
+    <Compile Include="Modules/Minecraft/ModJava.cs" />
+    <Compile Include="Modules/Resource/LocalResourceLoaders.cs" />
+    <Compile Include="Modules/Minecraft/ModModpack.cs" />
+    <Compile Include="../../../modern/Main/Modules/ThirdParty/DragHelper.cs">
+      <Link>Modules/ThirdParty/DragHelper.cs</Link>
+    </Compile>
+    <Compile Include="Modules/Minecraft/MmcDownloads.cs" />
+    <Compile Include="../../../modern/Main/Modules/Minecraft/MmcLaunch.cs">
+      <Link>Modules/Minecraft/MmcLaunch.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Main/Modules/Minecraft/MmcLaunchAuthentication.cs">
+      <Link>Modules/Minecraft/MmcLaunchAuthentication.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Main/Modules/Minecraft/MmcLaunchPreferences.cs">
+      <Link>Modules/Minecraft/MmcLaunchPreferences.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Main/Modules/Minecraft/MmcLaunchJava.cs">
+      <Link>Modules/Minecraft/MmcLaunchJava.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Main/Modules/Minecraft/MmcJavaDiscovery.cs">
+      <Link>Modules/Minecraft/MmcJavaDiscovery.cs</Link>
+    </Compile>
+    <Compile Include="Modules/Minecraft/MmcInstances.cs" />
+    <Compile Include="../../../modern/Main/Modules/Minecraft/MmcOperationLoaders.cs">
+      <Link>Modules/Minecraft/MmcOperationLoaders.cs</Link>
+    </Compile>
+    <Compile Include="Modules/Minecraft/MmcCloneUi.cs" />
+    <Compile Include="Modules/Minecraft/MmcLifecycleUi.cs" />
+    <Compile Include="Modules/Minecraft/MmcDeleteUi.cs" />
+    <Compile Include="Modules/Minecraft/MmcExportUi.cs" />
+    <Compile Include="Modules/Minecraft/MmcHistoryUi.cs" />
+    <Compile Include="Modules/Minecraft/MmcRepairUi.cs" />
+    <Compile Include="../../../modern/Main/Modules/Minecraft/MmcImportProgress.cs">
+      <Link>Modules/Minecraft/MmcImportProgress.cs</Link>
+    </Compile>
+    <Compile Include="Pages/PageSpeedLeft.MmcStages.cs" />
+    <Compile Include="Modules/Minecraft/MmcPackageUpdateUi.cs" />
+    <Compile Include="Controls/MmcPackageUpdateViews.cs" />
+    <Compile Include="Controls/MmcProjectionReviewView.cs" />
+    <Compile Include="Modules/Minecraft/MmcComponentEditorUi.cs" />
+    <Compile Include="Controls/MmcComponentEditorViews.cs" />
+    <Compile Include="Controls/MmcPlatformOriginViews.cs" />
+    <Compile Include="Modules/Minecraft/MmcPlatformOriginUi.cs" />
+    <Compile Include="../../../modern/Main/Modules/Minecraft/MmcPackageUpdateUi.PlatformOrigin.cs">
+      <Link>Modules/Minecraft/MmcPackageUpdateUi.PlatformOrigin.cs</Link>
+    </Compile>
+    <Compile Include="Modules/Minecraft/MmcLegacyAdoptionUi.cs" />
+    <Compile Include="Modules/Minecraft/MmcLegacyAdoptionPreviewView.cs" />
+    <Compile Include="Pages/PageInstance/PageInstanceOverall.Mmc.cs" />
+    <Compile Include="Pages/PageInstance/MyLocalModItem.xaml.cs" />
+    <Compile Include="Modules/ModEvent.cs" />
+    <Compile Include="Controls/MyExtraButton.xaml.cs" />
+    <Compile Include="Controls/MyHint.xaml.cs" />
+    <Compile Include="Controls/MyLoading.xaml.cs" />
+    <Compile Include="Controls/MyMenuItem.cs" />
+    <Compile Include="Controls/MyMsg/MyMsgInput.xaml.cs" />
+    <Compile Include="Controls/MyMsg/MyMsgSelect.xaml.cs" />
+    <Compile Include="Controls/MyScrollBar.cs" />
+    <Compile Include="Controls/MyScrollViewer.cs" />
+    <Compile Include="Controls/MySearchBox.xaml.cs" />
+    <Compile Include="Controls/MyTextBox.cs" />
+    <Compile Include="Controls/MyTextButton.cs" />
+    <Compile Include="../../../modern/Main/GlobalSuppressions.cs">
+      <Link>GlobalSuppressions.cs</Link>
+    </Compile>
+    <Compile Include="Modules/Minecraft/ModCrash.cs" />
+    <Compile Include="Modules/ModMusic.cs" />
+    <Compile Include="../../../modern/Main/Modules/ModDevelop.cs">
+      <Link>Modules/ModDevelop.cs</Link>
+    </Compile>
+    <Compile Include="Modules/Minecraft/ModWatcher.cs" />
+    <Compile Include="Modules/ModSecret.cs" />
+    <Compile Include="../../../modern/Main/Modules/Base/BuildCredentials.cs">
+      <Link>Modules/Base/BuildCredentials.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Main/Modules/Base/NativeMemoryOptimizer.cs">
+      <Link>Modules/Base/NativeMemoryOptimizer.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Main/Modules/Base/GameGarbageCleaner.cs">
+      <Link>Modules/Base/GameGarbageCleaner.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Main/Modules/Base/ToolboxDownloadSession.cs">
+      <Link>Modules/Base/ToolboxDownloadSession.cs</Link>
+    </Compile>
+    <Compile Include="Pages/PageOther/PageOtherTest.Tools.cs" />
+    <Compile Include="Pages/PageOther/PageOtherTest.Surprise.cs" />
+    <Compile Include="Modules/ModLauncherUpdate.cs" />
+    <Compile Include="../../../modern/Main/Modules/ModLauncherUpdate.ReleaseNotes.cs">
+      <Link>Modules/ModLauncherUpdate.ReleaseNotes.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Main/Modules/ModernBundleIdentity.cs">
+      <Link>Modules/ModernBundleIdentity.cs</Link>
+    </Compile>
+    <Compile Include="Modules/ModModpackMode.cs" />
+    <Compile Include="../../../modern/Main/Modules/Minecraft/InstalledComponentSummary.cs">
+      <Link>Modules/Minecraft/InstalledComponentSummary.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Main/Modules/Minecraft/InstanceResourceStore.cs">
+      <Link>Modules/Minecraft/InstanceResourceStore.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Main/Modules/Minecraft/MapDownloadInstaller.cs">
+      <Link>Modules/Minecraft/MapDownloadInstaller.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Main/Modules/Minecraft/LegacyResourceRecycleCleanup.cs">
+      <Link>Modules/Minecraft/LegacyResourceRecycleCleanup.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Main/Modules/Minecraft/InstanceResourceUpdates.cs">
+      <Link>Modules/Minecraft/InstanceResourceUpdates.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Main/Modules/Minecraft/ModpackUpdate.cs">
+      <Link>Modules/Minecraft/ModpackUpdate.cs</Link>
+    </Compile>
+    <Compile Include="Modules/Minecraft/EnvironmentHistory.cs" />
+    <Compile Include="Modules/Minecraft/WorldBackups.cs" />
+    <Compile Include="../../../modern/Main/Modules/Minecraft/BackupPreferences.cs">
+      <Link>Modules/Minecraft/BackupPreferences.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Main/Modules/Minecraft/ModDependencyInspector.cs">
+      <Link>Modules/Minecraft/ModDependencyInspector.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Main/Modules/Minecraft/ModDependencyOnline.cs">
+      <Link>Modules/Minecraft/ModDependencyOnline.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Main/Modules/Minecraft/LaunchDependencyCheck.cs">
+      <Link>Modules/Minecraft/LaunchDependencyCheck.cs</Link>
+    </Compile>
+    <Compile Include="Modules/Minecraft/ModDependencyAutoFill.cs" />
+    <Compile Include="../../../modern/Main/Modules/Minecraft/InstanceCloneGroups.cs">
+      <Link>Modules/Minecraft/InstanceCloneGroups.cs</Link>
+    </Compile>
+    <Compile Include="Modules/Minecraft/InstanceCloner.cs" />
+    <Compile Include="../../../modern/Main/Modules/Minecraft/RecentEnvironmentChanges.cs">
+      <Link>Modules/Minecraft/RecentEnvironmentChanges.cs</Link>
+    </Compile>
+    <Compile Include="Pages/PageInstance/WorldBackupGroup.xaml.cs" />
+    <Compile Include="Pages/PageInstance/WorldBackupSettings.xaml.cs" />
+    <Compile Include="Pages/PageInstance/PageInstanceResources.Backups.cs" />
+    <Compile Include="Pages/PageInstance/PageInstanceResources.Rows.cs" />
+    <Compile Include="Pages/PageInstance/PageInstanceClone.xaml.cs" />
+    <Compile Include="Pages/PageInstance/PageInstancePackUpdate.xaml.cs" />
+    <Compile Include="Pages/PageDownload/Resource/PageDownloadMap.xaml.cs" />
+    <Compile Include="Pages/PageInstance/PageInstanceRestorePoints.xaml.cs" />
+    <Compile Include="Pages/PageInstance/MyScreenshotItem.xaml.cs" />
+    <Compile Include="Modules/Minecraft/ModpackUpdateFlow.cs" />
+    <Compile Include="../../../modern/Main/Modules/Minecraft/LocalGameData.cs">
+      <Link>Modules/Minecraft/LocalGameData.cs</Link>
+    </Compile>
+    <Compile Include="Modules/Minecraft/BackupStorage.cs" />
+    <Compile Include="../../../modern/Main/Modules/Minecraft/PersonalGameSettings.cs">
+      <Link>Modules/Minecraft/PersonalGameSettings.cs</Link>
+    </Compile>
+    <Compile Include="Modules/Minecraft/QuickPlayWorlds.cs" />
+    <Compile Include="../../../modern/Main/Modules/Minecraft/WorldMetadata.cs">
+      <Link>Modules/Minecraft/WorldMetadata.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Main/Modules/Minecraft/InstanceKeybindings.cs">
+      <Link>Modules/Minecraft/InstanceKeybindings.cs</Link>
+    </Compile>
+    <Compile Include="Pages/PageInstance/PageInstanceKeybindings.xaml.cs" />
+    <Compile Include="../../../modern/Main/Modules/Minecraft/ExportedVersionIsolation.cs">
+      <Link>Modules/Minecraft/ExportedVersionIsolation.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Main/Modules/Minecraft/MinecraftFolderPolicy.cs">
+      <Link>Modules/Minecraft/MinecraftFolderPolicy.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Main/Modules/Minecraft/MinecraftLogoCompatibility.cs">
+      <Link>Modules/Minecraft/MinecraftLogoCompatibility.cs</Link>
+    </Compile>
+    <Compile Include="Pages/PageInstance/PageInstanceOverall.Components.cs" />
+    <Compile Include="../../../modern/Main/Modules/LauncherSessionLock.cs">
+      <Link>Modules/LauncherSessionLock.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Main/Modules/LauncherWindowActivation.cs">
+      <Link>Modules/LauncherWindowActivation.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Main/Modules/Base/LoginCertificatePolicy.cs">
+      <Link>Modules/Base/LoginCertificatePolicy.cs</Link>
+    </Compile>
+    <Compile Include="Pages/PageSetup/Settings.Accounts.cs" />
+    <Compile Include="Pages/PageSetup/Settings.Compatibility.cs" />
+    <Compile Include="Pages/PageDownload/Resource/PageResource.xaml.cs" />
+    <Compile Include="Pages/PageDownload/Resource/PageResource.Favorites.cs" />
+    <Compile Include="Pages/PageDownload/Resource/ClassicFavoriteBatch.cs" />
+    <Compile Include="Pages/PageDownload/Resource/PageDownloadDataPack.xaml.cs" />
+    <Compile Include="Pages/PageDownload/Resource/PageDownloadPack.xaml.cs" />
+    <Compile Include="Pages/PageDownload/Resource/PageDownloadShader.xaml.cs" />
+    <Compile Include="Pages/PageDownload/Resource/PageDownloadResourcePack.xaml.cs" />
+    <Compile Include="Pages/PageDownload/ModDownloadLib.cs" />
+    <Compile Include="Pages/PageDownload/Resource/MyResourceItem.xaml.cs" />
+    <Compile Include="Pages/PageDownload/Resource/PageDownloadMod.xaml.cs" />
+    <Compile Include="Pages/PageDownload/PageDownloadInstall.xaml.cs" />
+    <Compile Include="Pages/PageDownload/PageDownloadModify.cs" />
+    <Compile Include="Pages/PageDownload/Resource/PageDownloadCompDetail.xaml.cs" />
+    <Compile Include="Pages/PageLaunch/MyMsgLogin.xaml.cs" />
+    <Compile Include="Pages/PageLaunch/PageLoginAuthSkin.xaml.cs" />
+    <Compile Include="Pages/PageLaunch/PageLoginMs.xaml.cs" />
+    <Compile Include="Pages/PageLaunch/PageLoginMsSkin.xaml.cs" />
+    <Compile Include="Pages/PageLink/PageLinkMain.xaml.cs" Condition="'$(EnableLegacyLink)' == 'true'" />
+    <Compile Include="Pages/PageOther/PageOtherHelpDetail.xaml.cs" />
+    <Compile Include="Pages/PageInstance/PageInstanceExport.xaml.cs" />
+    <Compile Include="Pages/PageInstance/PageInstanceExport.Mmc.cs" />
+    <Compile Include="Pages/PageInstance/PageInstancePackUpdate.Mmc.cs" />
+    <Compile Include="Pages/PageInstance/PageInstanceRestorePoints.Mmc.cs" />
+    <Compile Include="Pages/PageInstance/PageInstanceMmcComponents.cs" />
+    <Compile Include="Pages/PageInstance/PageInstanceLeft.xaml.cs" />
+    <Compile Include="Pages/PageInstance/PageInstanceMmcTool.xaml.cs" />
+    <Compile Include="Pages/PageInstance/LocalModPageRuntime.cs" />
+    <Compile Include="Pages/PageInstance/PageInstanceMod.xaml.cs" />
+    <Compile Include="Pages/PageInstance/PageInstanceResources.xaml.cs" />
+    <Compile Include="Pages/PageInstance/PageInstanceModDisabled.xaml.cs" />
+    <Compile Include="Pages/PageInstance/PageInstanceOverall.xaml.cs" />
+    <Compile Include="Pages/PageInstance/PageInstanceSetup.xaml.cs" />
+    <Compile Include="Controls/MyDropShadow.cs" />
+    <Compile Include="Modules/Base/ModLoader.cs" />
+    <Compile Include="Modules/Base/ModNet.cs" />
+    <Compile Include="../../../modern/Main/Modules/Base/ModValidate.cs">
+      <Link>Modules/Base/ModValidate.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Main/Modules/Minecraft/ModDownload.cs">
+      <Link>Modules/Minecraft/ModDownload.cs</Link>
+    </Compile>
+    <Compile Include="Modules/Minecraft/ModLaunch.cs" />
+    <Compile Include="Modules/Minecraft/ModMinecraft.cs" />
+    <Compile Include="Pages/PageOther/PageOtherTest.xaml.cs" />
+    <Compile Include="Pages/PageLaunch/MySkin.xaml.cs" />
+    <Compile Include="Pages/PageLaunch/ClassicLaunchOptions.cs" />
+    <Compile Include="Pages/PageLaunch/LaunchPageRuntime.cs" />
+    <Compile Include="Pages/PageLaunch/LoginPageRuntime.cs" />
+    <Compile Include="Pages/PageLaunch/PageLoginLegacy.xaml.cs" />
+    <Compile Include="Pages/PageSelectRight.xaml.cs" />
+    <Compile Include="Pages/PageSelectLeft.xaml.cs" />
+    <Compile Include="Pages/PageLaunch/PageLaunchLeft.xaml.cs" />
+    <Compile Include="Pages/PageLaunch/PageLaunchRight.xaml.cs" />
+    <Compile Include="Pages/PageOther/PageOtherAbout.xaml.cs" />
+    <Compile Include="Pages/PageOther/AuxiliaryPageRuntime.cs" />
+    <Compile Include="Pages/PageOther/PageOtherHelp.xaml.cs" />
+    <Compile Include="Pages/PageDownload/PageDownloadLeft.xaml.cs" />
+    <Compile Include="Pages/PageOther/PageOtherLeft.xaml.cs" />
+    <Compile Include="Pages/PageOther/ClassicLogsPage.cs" />
+    <Compile Include="Pages/PageSetup/PageSetupLeft.xaml.cs" />
+    <Compile Include="Pages/PageSetup/Settings.cs" />
+    <Compile Include="Pages/PageSetup/PageSetupLaunch.xaml.cs" />
+    <Compile Include="Pages/PageSetup/ClassicShellStyleCard.cs" />
+    <Compile Include="../../../modern/Main/Glass/UpdateAmbience.cs">
+      <Link>Glass/UpdateAmbience.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Main/Glass/ShellStyleThumbnail.cs">
+      <Link>Glass/ShellStyleThumbnail.cs</Link>
+    </Compile>
+    <Compile Include="Pages/PageSetup/ClassicJavaViews.cs" />
+    <Compile Include="Pages/PageSetup/PageSetupJava.cs" />
+    <Compile Include="Pages/PageSetup/PageSetupSystem.xaml.cs" />
+    <Compile Include="Pages/PageSetup/PageSetupSystem.BackupStorage.cs" />
+    <Compile Include="Pages/PageSetup/PageSetupUpdate.xaml.cs" />
+    <Compile Include="Pages/PageSetup/PageSetupPersonal.xaml.cs" />
+    <Compile Include="Pages/PageSetup/PageSetupPersonal.Editors.cs" />
+    <Compile Include="Pages/PageSetup/PageSetupPersonal.Draft.cs" />
+    <Compile Include="Pages/PageSetup/PageSetupModpack.xaml.cs" />
+    <Compile Include="Pages/PageSetup/PageSetupLink.xaml.cs" Condition="'$(EnableLegacyLink)' == 'true'" />
+    <Compile Include="Pages/PageSetup/SetupPageRuntime.cs" />
+    <Compile Include="Pages/PageSetup/PageSetupUI.xaml.cs" />
+    <Compile Include="Pages/PageSetup/SettingService.cs" />
+    <Compile Include="Pages/PageSpeedLeft.xaml.cs" />
+    <Compile Include="Pages/PageSpeedLeft.PackStages.cs" />
+    <Compile Include="Pages/PageSpeedRight.xaml.cs" />
+    <Compile Include="ClassicApplicationResources.cs" />
+    <Compile Include="ClassicFrontend.cs" />
+    <Compile Include="ClassicShellFade.cs" />
+    <Compile Include="ClassicStartupSplash.cs" />
+    <Compile Include="ClassicFarewell.cs" />
+    <Compile Include="../../../modern/Main/Application/LauncherSchematicApplication.cs" Link="Application/LauncherSchematicApplication.cs" />
+    <Compile Include="ClassicTools.cs" />
+    <Compile Include="../../../modern/Main/Application/LauncherHomepage*.cs" Link="Application/%(Filename)%(Extension)" />
+    <Compile Include="../../../modern/Main/Application/TerracottaLobbyController.cs" Link="Application/TerracottaLobbyController.cs" />
+    <Compile Include="../../../modern/Main/Modules/Resource/ResourceNotes.cs" Link="Modules/Resource/ResourceNotes.cs" />
+    <Compile Include="../../../modern/Main/Application/LauncherContentDownload.cs" Link="Application/LauncherContentDownload.cs" />
+    <Compile Include="../../../modern/Main/Application/LauncherContentActions.cs" Link="Application/LauncherContentActions.cs" />
+    <Compile Include="Application.xaml.cs" />
+    <Compile Include="Controls/MyListItem.xaml.cs" />
+    <Compile Include="Controls/MyButton.xaml.cs" />
+    <Compile Include="Controls/MyCheckBox.xaml.cs" />
+    <Compile Include="Controls/MyIconButton.xaml.cs" />
+    <Compile Include="Controls/MyMsg/MyMsgText.xaml.cs" />
+    <Compile Include="Controls/MyRadioBox.xaml.cs" />
+    <Compile Include="Controls/MyResizer.cs" />
+    <Compile Include="Controls/MySlider.xaml.cs" />
+    <Compile Include="Controls/MyRadioButton.xaml.cs" />
+    <Compile Include="FormMain.xaml.cs" />
+    <Compile Include="../../../modern/Main/Modules/Base/ModAnimation.cs">
+      <Link>Modules/Base/ModAnimation.cs</Link>
+    </Compile>
+    <Compile Include="Modules/Base/LoaderFileOperation.cs" />
+    <Compile Include="../../../modern/Main/Modules/Base/SafeRedirectHandler.cs">
+      <Link>Modules/Base/SafeRedirectHandler.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Main/Modules/Base/MyBitmap.cs">
+      <Link>Modules/Base/MyBitmap.cs</Link>
+    </Compile>
+    <Compile Include="Modules/ModMain.cs" />
+    <Compile Include="../../../modern/Main/Modules/Base/ModBase.cs">
+      <Link>Modules/Base/ModBase.cs</Link>
+    </Compile>
+    <Compile Include="My Project/AssemblyInfo.cs" />
+    <Compile Include="../../../modern/Main/My Project/MyExtensions/MyWpfExtension.cs">
+      <Link>My Project/MyExtensions/MyWpfExtension.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Main/My Project/Settings.Designer.cs">
+      <Link>My Project/Settings.Designer.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Main/Compatibility/MyProject.cs">
+      <Link>Compatibility/MyProject.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Main/Compatibility/WindowsRuntimeDefaults.cs">
+      <Link>Compatibility/WindowsRuntimeDefaults.cs</Link>
+    </Compile>
+    <Compile Include="NativeHandles/PageSetupSystem.Main50.WithEvents.cs" />
+    <Compile Include="NativeHandles/PageSetupUI.Main50.WithEvents.cs" />
+    <Compile Include="NativeHandles/PCL.FormMain.WithEvents.cs" />
+    <Compile Include="NativeHandles/PCL.MyCheckBox.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.MyComboBox.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.MyLocalModItem.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.MyLocalModItem.Warning.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.MyMsgInput.WithEvents.cs" />
+    <Compile Include="NativeHandles/PCL.MyMsgLogin.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.MyMsgSelect.WithEvents.cs" />
+    <Compile Include="NativeHandles/PCL.MyMsgText.WithEvents.cs" />
+    <Compile Include="NativeHandles/PCL.MyRadioBox.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.MyResourceItem.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.MyScreenshotItem.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.MySearchBox.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.MySkin.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.MySlider.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.MyTextBox.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageDownloadDataPack.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageDownloadInstall.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageDownloadLeft.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageDownloadMap.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageDownloadMod.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageDownloadModify.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageDownloadPack.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageDownloadResourceDetail.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageDownloadResourcePack.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageDownloadShader.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageInstanceClone.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageInstanceExport.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageInstanceKeybindings.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageInstanceLeft.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageInstanceMod.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageInstanceMod.Index.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageInstanceModDisabled.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageInstanceOverall.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageInstanceResources.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageInstanceRestorePoints.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageInstanceSetup.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageLaunchLeft.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageLaunchRight.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageLinkMain.WithEvents.cs" />
+    <Compile Include="NativeHandles/PCL.PageLoginAuthSkin.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageLoginLegacy.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageLoginMs.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageLoginMsSkin.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageOtherAbout.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageOtherHelp.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageOtherHelpDetail.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageOtherLeft.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageOtherTest.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageResource.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageSelectLeft.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageSelectRight.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageSetupLaunch.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageSetupLeft.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageSetupLink.WithEvents.cs" />
+    <Compile Include="NativeHandles/PCL.PageSetupModpack.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageSetupSystem.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageSetupUI.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageSpeedLeft.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.PageSpeedRight.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.WorldBackupGroup.Handles.cs" />
+    <Compile Include="NativeHandles/PCL.WorldBackupSettings.Handles.cs" />
+    <Page Include="Application.xaml">
+      <Link>Application.xaml</Link>
+    </Page>
+    <Page Include="Controls/MyMsg/MyMsgInput.xaml">
+      <Link>Controls/MyMsg/MyMsgInput.xaml</Link>
+    </Page>
+    <Page Include="Controls/MyMsg/MyMsgSelect.xaml">
+      <Link>Controls/MyMsg/MyMsgSelect.xaml</Link>
+    </Page>
+    <Page Include="Controls/MyMsg/MyMsgText.xaml">
+      <Link>Controls/MyMsg/MyMsgText.xaml</Link>
+    </Page>
+    <Page Include="Controls/MySearchBox.xaml">
+      <Link>Controls/MySearchBox.xaml</Link>
+    </Page>
+    <Page Include="FormMain.xaml">
+      <Link>FormMain.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageFavorites.xaml">
+      <Link>Pages/PageFavorites.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageInstance/MyLocalModItem.xaml">
+      <Link>Pages/PageInstance/MyLocalModItem.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageDownload/Resource/MyResourceItem.xaml">
+      <Link>Pages/PageDownload/Resource/MyResourceItem.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageDownload/Resource/PageResource.xaml">
+      <Link>Pages/PageDownload/Resource/PageResource.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageDownload/Resource/PageDownloadDataPack.xaml">
+      <Link>Pages/PageDownload/Resource/PageDownloadDataPack.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageDownload/Resource/PageDownloadPack.xaml">
+      <Link>Pages/PageDownload/Resource/PageDownloadPack.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageDownload/Resource/PageDownloadShader.xaml">
+      <Link>Pages/PageDownload/Resource/PageDownloadShader.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageDownload/Resource/PageDownloadResourcePack.xaml">
+      <Link>Pages/PageDownload/Resource/PageDownloadResourcePack.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageDownload/Resource/PageDownloadMod.xaml">
+      <Link>Pages/PageDownload/Resource/PageDownloadMod.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageDownload/PageDownloadInstall.xaml">
+      <Link>Pages/PageDownload/PageDownloadInstall.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageDownload/Resource/PageDownloadCompDetail.xaml">
+      <Link>Pages/PageDownload/Resource/PageDownloadCompDetail.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageLaunch/MyMsgLogin.xaml">
+      <Link>Pages/PageLaunch/MyMsgLogin.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageLaunch/PageLoginAuthSkin.xaml">
+      <Link>Pages/PageLaunch/PageLoginAuthSkin.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageLaunch/PageLoginMs.xaml">
+      <Link>Pages/PageLaunch/PageLoginMs.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageLaunch/PageLoginMsSkin.xaml">
+      <Link>Pages/PageLaunch/PageLoginMsSkin.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageLink/PageLinkMain.xaml" Condition="'$(EnableLegacyLink)' == 'true'">
+      <Link>Pages/PageLink/PageLinkMain.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageOther/PageOtherHelpDetail.xaml">
+      <Link>Pages/PageOther/PageOtherHelpDetail.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageInstance/PageInstanceExport.xaml">
+      <Link>Pages/PageInstance/PageInstanceExport.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageOther/PageOtherTest.xaml">
+      <Link>Pages/PageOther/PageOtherTest.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageLaunch/MySkin.xaml">
+      <Link>Pages/PageLaunch/MySkin.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageLaunch/PageLoginLegacy.xaml">
+      <Link>Pages/PageLaunch/PageLoginLegacy.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageSelectRight.xaml">
+      <Link>Pages/PageSelectRight.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageSelectLeft.xaml">
+      <Link>Pages/PageSelectLeft.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageLaunch/PageLaunchLeft.xaml">
+      <Link>Pages/PageLaunch/PageLaunchLeft.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageLaunch/PageLaunchRight.xaml">
+      <Link>Pages/PageLaunch/PageLaunchRight.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageOther/PageOtherAbout.xaml">
+      <Link>Pages/PageOther/PageOtherAbout.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageOther/PageOtherHelp.xaml">
+      <Link>Pages/PageOther/PageOtherHelp.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageDownload/PageDownloadLeft.xaml">
+      <Link>Pages/PageDownload/PageDownloadLeft.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageOther/PageOtherLeft.xaml">
+      <Link>Pages/PageOther/PageOtherLeft.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageSetup/PageSetupLeft.xaml">
+      <Link>Pages/PageSetup/PageSetupLeft.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageSetup/PageSetupLaunch.xaml">
+      <Link>Pages/PageSetup/PageSetupLaunch.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageSetup/PageSetupSystem.xaml">
+      <Link>Pages/PageSetup/PageSetupSystem.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageSetup/PageSetupUpdate.xaml">
+      <Link>Pages/PageSetup/PageSetupUpdate.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageSetup/PageSetupPersonal.xaml">
+      <Link>Pages/PageSetup/PageSetupPersonal.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageSetup/PageSetupModpack.xaml">
+      <Link>Pages/PageSetup/PageSetupModpack.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageSetup/PageSetupLink.xaml" Condition="'$(EnableLegacyLink)' == 'true'">
+      <Link>Pages/PageSetup/PageSetupLink.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageSetup/PageSetupUI.xaml">
+      <Link>Pages/PageSetup/PageSetupUI.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageSpeedLeft.xaml">
+      <Link>Pages/PageSpeedLeft.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageSpeedRight.xaml">
+      <Link>Pages/PageSpeedRight.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageInstance/PageInstanceLeft.xaml">
+      <Link>Pages/PageInstance/PageInstanceLeft.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageInstance/PageInstanceMmcTool.xaml">
+      <Link>Pages/PageInstance/PageInstanceMmcTool.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageInstance/PageInstanceMod.xaml">
+      <Link>Pages/PageInstance/PageInstanceMod.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageInstance/PageInstanceKeybindings.xaml">
+      <Link>Pages/PageInstance/PageInstanceKeybindings.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageInstance/PageInstanceRestorePoints.xaml">
+      <Link>Pages/PageInstance/PageInstanceRestorePoints.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageInstance/WorldBackupGroup.xaml">
+      <Link>Pages/PageInstance/WorldBackupGroup.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageInstance/WorldBackupSettings.xaml">
+      <Link>Pages/PageInstance/WorldBackupSettings.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageInstance/PageInstanceClone.xaml">
+      <Link>Pages/PageInstance/PageInstanceClone.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageInstance/PageInstancePackUpdate.xaml">
+      <Link>Pages/PageInstance/PageInstancePackUpdate.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageInstance/MyScreenshotItem.xaml">
+      <Link>Pages/PageInstance/MyScreenshotItem.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageDownload/Resource/PageDownloadMap.xaml">
+      <Link>Pages/PageDownload/Resource/PageDownloadMap.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageInstance/PageInstanceResources.xaml">
+      <Link>Pages/PageInstance/PageInstanceResources.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageInstance/PageInstanceModDisabled.xaml">
+      <Link>Pages/PageInstance/PageInstanceModDisabled.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageInstance/PageInstanceOverall.xaml">
+      <Link>Pages/PageInstance/PageInstanceOverall.xaml</Link>
+    </Page>
+    <Page Include="Pages/PageInstance/PageInstanceSetup.xaml">
+      <Link>Pages/PageInstance/PageInstanceSetup.xaml</Link>
+    </Page>
+    <Resource Include="../../../modern/Main/Images/icon.ico">
+      <Link>Images/icon.ico</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Crash/Face.png">
+      <Link>Images/Crash/Face.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Crash/Hand.png">
+      <Link>Images/Crash/Hand.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Crash/Praise.png">
+      <Link>Images/Crash/Praise.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Crash/Crashed.png">
+      <Link>Images/Crash/Crashed.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Resources/Font.ttf">
+      <Link>Resources/Font.ttf</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Resources/Tabler-Icons-LICENSE.txt">
+      <Link>Resources/Tabler-Icons-LICENSE.txt</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Heads/LTCat.jpg">
+      <Link>Images/Heads/LTCat.jpg</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Blocks/Anvil.png">
+      <Link>Images/Blocks/Anvil.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Blocks/CobbleStone.png">
+      <Link>Images/Blocks/CobbleStone.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Blocks/CommandBlock.png">
+      <Link>Images/Blocks/CommandBlock.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Blocks/Grass.png">
+      <Link>Images/Blocks/Grass.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Blocks/RedstoneBlock.png">
+      <Link>Images/Blocks/RedstoneBlock.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Blocks/GrassPath.png">
+      <Link>Images/Blocks/GrassPath.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Blocks/Egg.png">
+      <Link>Images/Blocks/Egg.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Heads/Hao_Tian.jpg">
+      <Link>Images/Heads/Hao_Tian.jpg</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Skins/Steve.png">
+      <Link>Images/Skins/Steve.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Skins/Alex.png">
+      <Link>Images/Skins/Alex.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Themes/5.png">
+      <Link>Images/Themes/5.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Themes/6.png">
+      <Link>Images/Themes/6.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Themes/7.png">
+      <Link>Images/Themes/7.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Themes/8.png">
+      <Link>Images/Themes/8.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Themes/9.png">
+      <Link>Images/Themes/9.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Themes/10.png">
+      <Link>Images/Themes/10.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Heads/Patrick.png">
+      <Link>Images/Heads/Patrick.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Themes/11.png">
+      <Link>Images/Themes/11.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Themes/12.png">
+      <Link>Images/Themes/12.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Blocks/GoldBlock.png">
+      <Link>Images/Blocks/GoldBlock.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Themes/13.png">
+      <Link>Images/Themes/13.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Themes/42.png">
+      <Link>Images/Themes/42.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Blocks/RedstoneLampOff.png">
+      <Link>Images/Blocks/RedstoneLampOff.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Blocks/RedstoneLampOn.png">
+      <Link>Images/Blocks/RedstoneLampOn.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Blocks/Fabric.png">
+      <Link>Images/Blocks/Fabric.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Heads/Logo.png">
+      <Link>Images/Heads/Logo.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/ReleaseTypes/Alpha.png">
+      <Link>Images/ReleaseTypes/Alpha.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/ReleaseTypes/Beta.png">
+      <Link>Images/ReleaseTypes/Beta.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/ReleaseTypes/Release.png">
+      <Link>Images/ReleaseTypes/Release.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Icons/NoIcon.png">
+      <Link>Images/Icons/NoIcon.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Heads/PCL2.png">
+      <Link>Images/Heads/PCL2.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Heads/00ll00.png">
+      <Link>Images/Heads/00ll00.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Heads/bangbang93.png">
+      <Link>Images/Heads/bangbang93.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Heads/wiki.png">
+      <Link>Images/Heads/wiki.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Blocks/OptiFabric.png">
+      <Link>Images/Blocks/OptiFabric.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Skins/Ari.png">
+      <Link>Images/Skins/Ari.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Skins/Efe.png">
+      <Link>Images/Skins/Efe.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Skins/Kai.png">
+      <Link>Images/Skins/Kai.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Skins/Makena.png">
+      <Link>Images/Skins/Makena.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Skins/Noor.png">
+      <Link>Images/Skins/Noor.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Skins/Sunny.png">
+      <Link>Images/Skins/Sunny.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Skins/Zuri.png">
+      <Link>Images/Skins/Zuri.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Icons/Disabled.png">
+      <Link>Images/Icons/Disabled.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Heads/MCBBS.png">
+      <Link>Images/Heads/MCBBS.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Blocks/NeoForge.png">
+      <Link>Images/Blocks/NeoForge.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Heads/z0z0r4.png">
+      <Link>Images/Heads/z0z0r4.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Heads/EasyTier.png">
+      <Link>Images/Heads/EasyTier.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Heads/ChongQing.png">
+      <Link>Images/Heads/ChongQing.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Heads/HerobrineXia.png">
+      <Link>Images/Heads/HerobrineXia.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Heads/DDZmumo.png">
+      <Link>Images/Heads/DDZmumo.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Branding/DefaultBackground.png">
+      <Link>Images/Branding/DefaultBackground.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Branding/PCL-Blending.png">
+      <Link>Images/Branding/PCL-Blending.png</Link>
+    </Resource>
+    <Resource Include="../../../modern/Main/Images/Branding/PCL-Blending.ico">
+      <Link>Images/Branding/PCL-Blending.ico</Link>
+    </Resource>
+    <Resource Include="../../../modern/ThirdParty/Markdig/LICENSE.txt">
+      <Link>Licenses/Markdig.txt</Link>
+    </Resource>
+    <Resource Include="../../../licenses/THIRD-PARTY-NOTICES.txt">
+      <Link>Licenses/ThirdParty.txt</Link>
+    </Resource>
+    <Resource Include="../../../modern/ThirdParty/MeloongCore-Wpf/LICENSE.txt">
+      <Link>Licenses/MeloongCore.txt</Link>
+    </Resource>
+    <Resource Include="../../../modern/ThirdParty/dotnet-runtime-bundle/LICENSE.TXT">
+      <Link>Licenses/dotnet-runtime.txt</Link>
+    </Resource>
+    <Resource Include="../../../modern/ThirdParty/JavaLaunchWrapper/LICENSE.txt">
+      <Link>Licenses/JavaLaunchWrapper/LICENSE.txt</Link>
+    </Resource>
+    <Resource Include="../../../modern/ThirdParty/JavaLaunchWrapper/NOTICE.txt">
+      <Link>Licenses/JavaLaunchWrapper/NOTICE.txt</Link>
+    </Resource>
+    <Resource Include="../../../modern/ThirdParty/LwjglUnsafeAgent/NOTICE.txt">
+      <Link>Licenses/LwjglUnsafeAgent/NOTICE.txt</Link>
+    </Resource>
+    <Resource Include="../../../modern/ThirdParty/HMCLTransformerDiscoveryService/LICENSE">
+      <Link>Licenses/HMCLTransformerDiscoveryService/LICENSE</Link>
+    </Resource>
+    <Resource Include="../../../modern/ThirdParty/HMCLTransformerDiscoveryService/ADDITIONAL_TERMS.md">
+      <Link>Licenses/HMCLTransformerDiscoveryService/ADDITIONAL_TERMS.md</Link>
+    </Resource>
+    <Resource Include="../../../modern/ThirdParty/HMCLTransformerDiscoveryService/src/main/java/org/jackhuang/hmcl/HMCLTransformerDiscoveryService.java">
+      <Link>Licenses/HMCLTransformerDiscoveryService/src/main/java/org/jackhuang/hmcl/HMCLTransformerDiscoveryService.java</Link>
+    </Resource>
+    <Resource Include="../../../modern/ThirdParty/HMCLTransformerDiscoveryService/src/main/resources/META-INF/services/cpw.mods.modlauncher.serviceapi.ITransformerDiscoveryService">
+      <Link>Licenses/HMCLTransformerDiscoveryService/src/main/resources/META-INF/services/cpw.mods.modlauncher.serviceapi.ITransformerDiscoveryService</Link>
+    </Resource>
+    <Resource Include="../../../modern/ThirdParty/HMCLTransformerDiscoveryService/upstream-build/build.gradle">
+      <Link>Licenses/HMCLTransformerDiscoveryService/upstream-build/build.gradle</Link>
+    </Resource>
+    <Resource Include="../../../modern/ThirdParty/HMCLTransformerDiscoveryService/upstream-build/settings.gradle">
+      <Link>Licenses/HMCLTransformerDiscoveryService/upstream-build/settings.gradle</Link>
+    </Resource>
+    <Resource Include="../../../modern/ThirdParty/HMCLTransformerDiscoveryService/upstream-build/license-header.txt">
+      <Link>Licenses/HMCLTransformerDiscoveryService/upstream-build/license-header.txt</Link>
+    </Resource>
+    <Resource Include="../../../modern/ThirdParty/HMCLTransformerDiscoveryService/upstream-build/HMCLTransformerDiscoveryService/build.gradle">
+      <Link>Licenses/HMCLTransformerDiscoveryService/upstream-build/HMCLTransformerDiscoveryService/build.gradle</Link>
+    </Resource>
+    <Resource Include="../../../modern/ThirdParty/HMCLTransformerDiscoveryService/compile-api/ITransformerDiscoveryService.java">
+      <Link>Licenses/HMCLTransformerDiscoveryService/compile-api/ITransformerDiscoveryService.java</Link>
+    </Resource>
+    <Resource Include="../../../modern/ThirdParty/HMCLTransformerDiscoveryService/compile-api/LICENSE">
+      <Link>Licenses/HMCLTransformerDiscoveryService/compile-api/LICENSE</Link>
+    </Resource>
+    <Resource Include="../../../modern/ThirdParty/HMCLTransformerDiscoveryService/compile-api/COPYING">
+      <Link>Licenses/HMCLTransformerDiscoveryService/compile-api/COPYING</Link>
+    </Resource>
+    <Resource Include="../../../modern/ThirdParty/HMCLTransformerDiscoveryService/compile-api/COPYING.LGPL">
+      <Link>Licenses/HMCLTransformerDiscoveryService/compile-api/COPYING.LGPL</Link>
+    </Resource>
+    <Resource Include="../../../modern/ThirdParty/HMCLTransformerDiscoveryService/NOTICE.txt">
+      <Link>Licenses/HMCLTransformerDiscoveryService/NOTICE.txt</Link>
+    </Resource>
+    <Resource Include="../../../modern/ThirdParty/HMCLTransformerDiscoveryService/SOURCE.md">
+      <Link>Licenses/HMCLTransformerDiscoveryService/SOURCE.md</Link>
+    </Resource>
+    <Resource Include="../../../modern/ThirdParty/HMCLTransformerDiscoveryService/Build.ps1">
+      <Link>Licenses/HMCLTransformerDiscoveryService/Build.ps1</Link>
+    </Resource>
+    <Resource Include="../../../modern/ThirdParty/HMCLTransformerDiscoveryService/source-manifest.json">
+      <Link>Licenses/HMCLTransformerDiscoveryService/source-manifest.json</Link>
+    </Resource>
+    <Resource Include="../../../modern/ThirdParty/HMCLTransformerDiscoveryService/.gitattributes">
+      <Link>Licenses/HMCLTransformerDiscoveryService/.gitattributes</Link>
+    </Resource>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Markdig" Version="1.6.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="System.Runtime.Caching" Version="10.0.0" />
+    <PackageReference Include="Ookii.Dialogs.Wpf" Version="5.0.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="CacheCow.Client">
+      <HintPath>../../../Plain Craft Launcher 2/Resources/CacheCow.Client.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="CacheCow.Client.FileStore">
+      <HintPath>../../../Plain Craft Launcher 2/Resources/CacheCow.Client.FileStore.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="CacheCow.Common">
+      <HintPath>../../../Plain Craft Launcher 2/Resources/CacheCow.Common.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="ThrottleDebounce">
+      <HintPath>../../../Plain Craft Launcher 2/Resources/ThrottleDebounce.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Imazen.WebP">
+      <HintPath>../../../Plain Craft Launcher 2/Resources/Imazen.WebP.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="NAudio">
+      <HintPath>../../../Plain Craft Launcher 2/Resources/NAudio.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="System.Net.Http.Formatting">
+      <HintPath>../../../Plain Craft Launcher 2/Resources/System.Net.Http.Formatting.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms;System.Drawing" />
+    <Using Include="MeloongCore" />
+    <Using Include="MeloongCore.Extensions" />
+    <Using Include="MeloongCore.Wpf" />
+    <Using Include="MeloongCore.Wpf.Extensions" />
+    <Using Include="Newtonsoft.Json" />
+    <Using Include="Newtonsoft.Json.Linq" />
+    <Using Include="PCLCS" />
+    <Using Include="System" />
+    <Using Include="System.Collections.Concurrent" />
+    <Using Include="System.Collections.Generic" />
+    <Using Include="System.IO" />
+    <Using Include="System.IO.Compression" />
+    <Using Include="System.Linq" />
+    <Using Include="System.Net" />
+    <Using Include="System.Net.Http" />
+    <Using Include="System.Text" />
+    <Using Include="System.Threading" />
+    <Using Include="System.Threading.Tasks" />
+    <Using Include="System.Xml.Linq" />
+    <Using Include="System.Collections" />
+    <Using Include="System.Diagnostics" />
+    <Using Include="System.Windows" />
+    <Using Include="System.Windows.Controls" />
+    <Using Include="System.Windows.Data" />
+    <Using Include="System.Windows.Documents" />
+    <Using Include="System.Windows.Input" />
+    <Using Include="System.Windows.Media" />
+    <Using Include="System.Windows.Media.Imaging" />
+    <Using Include="ThrottleDebounce" />
+  </ItemGroup>
+  <!-- Generate the original LF resource interface from actual resolved modern payloads. -->
+  <ItemGroup>
+    <Compile Include="SharedPayload.cs" />
+  </ItemGroup>
+  <PropertyGroup>
+    <LfWithEventsMap>$(MSBuildThisFileDirectory)WithEvents.map</LfWithEventsMap>
+  </PropertyGroup>
+  <Import Project="../../../modern/BuildEvents/LfWithEvents.targets" />
+  <ItemGroup>
+    <Compile Include="../../../modern/Main/Modules/Base/FileTaskProgress.cs">
+      <Link>Modules/Base/FileTaskProgress.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Main/Modules/ModTheme.cs">
+      <Link>Modules/ModTheme.cs</Link>
+    </Compile>
+    <Compile Include="Controls/ModernTooltipTheme.cs" />
+    <Compile Include="Controls/LauncherUpdateCardBackground.cs" />
+    <Compile Include="Controls/ThemeStarfield.cs" />
+    <Compile Include="Controls/ThemeTransition.cs" />
+    <Compile Include="Modules/ModLauncherUpdate.Deferred.cs" />
+    <Resource Include="../../../modern/Main/Images/Branding/DefaultBackgroundNight.png">
+      <Link>Images/Branding/DefaultBackgroundNight.png</Link>
+    </Resource>
+    <Compile Include="../../../modern/Main/Modules/Minecraft/ModDependencyIndex.cs">
+      <Link>Modules/Minecraft/ModDependencyIndex.cs</Link>
+    </Compile>
+    <Compile Include="Modules/Minecraft/ModDownloadInstaller.cs" />
+    <Compile Include="../../../modern/Main/Modules/Minecraft/ModDownloadPreparation.cs" Link="Modules/Minecraft/ModDownloadPreparation.cs" />
+    <Compile Include="../../../modern/Main/Modules/Minecraft/ModDownloadCompatibility.cs">
+      <Link>Modules/Minecraft/ModDownloadCompatibility.cs</Link>
+    </Compile>
+    <Compile Include="Modules/Minecraft/ModDownloadDependencies.cs" />
+  </ItemGroup>
+  <Import Project="ClassicMarkup.targets" />
+</Project>

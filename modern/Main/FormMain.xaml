@@ -1,0 +1,14 @@
+<Window
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:PCL"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d"
+    x:Class="PCL.FormMain" Style="{StaticResource MyWindow}"
+    AllowDrop="True" Topmost="True" Title="{x:Static local:ModBase.LauncherDisplayName}" AllowsTransparency="True" MinHeight="560" MinWidth="980"
+    ScrollViewer.VerticalScrollBarVisibility="Disabled" Icon="/LivingPCL;component/Images/Branding/PCL-Blending.ico" WindowStyle="None"
+    ResizeMode="CanMinimize" Background="{x:Null}" d:DesignWidth="870" d:DesignHeight="520" Width="850" Height="500" 
+    RenderTransformOrigin="0.5,0.5">
+    <Window.TaskbarItemInfo>
+        <TaskbarItemInfo />
+    </Window.TaskbarItemInfo>
+</Window>

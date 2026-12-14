@@ -1,0 +1,92 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <EnableDefaultNoneItems>false</EnableDefaultNoneItems>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <UseAppHost>true</UseAppHost>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>13.0</LangVersion>
+    <StartupObject>PCLLF.Native.Facade.Tests.Program</StartupObject>
+    <LauncherMainProject Condition="'$(LauncherMainProject)'==''">../../modern/Main/PCL-Living-Fork.Modern.csproj</LauncherMainProject>
+    <LauncherMainOutputDirectory Condition="'$(LauncherMainAssembly)'!=''">$([System.IO.Path]::GetDirectoryName('$(LauncherMainAssembly)'))</LauncherMainOutputDirectory>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(LauncherMainAssembly)'==''">
+    <ProjectReference Include="$(LauncherMainProject)" />
+    <!-- The launcher keeps the classic assemblies compile-private; checks reach them through the same aliases. -->
+    <ProjectReference Include="../../classic/modern/Main/PCLLF.Classic.csproj" Aliases="classic" />
+    <ProjectReference Include="../../classic/modern/Presentation/PCLLF.Classic.Presentation.csproj" Aliases="classicPresentation" />
+    <ProjectReference Include="../../classic/PCLLF.WPF.Core/PCLLF.Classic.WPF.Core.csproj" Aliases="classicWpf" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(LauncherMainAssembly)'!=''">
+    <Reference Include="PCLLF.Classic" Aliases="classic" HintPath="$(LauncherMainOutputDirectory)/PCLLF.Classic.dll" />
+    <Reference Include="PCLLF.Classic.Presentation" Aliases="classicPresentation" HintPath="$(LauncherMainOutputDirectory)/PCLLF.Classic.Presentation.dll" />
+    <Reference Include="PCLLF.Classic.WPF.Core" Aliases="classicWpf" HintPath="$(LauncherMainOutputDirectory)/PCLLF.Classic.WPF.Core.dll" />
+    <Reference Include="LivingPCL">
+      <HintPath>$(LauncherMainAssembly)</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="PCLCS">
+      <HintPath>$(LauncherMainOutputDirectory)/PCLCS.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="PCLLF.MMCC.Core">
+      <HintPath>$(LauncherMainOutputDirectory)/PCLLF.MMCC.Core.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="PCLLF.Presentation">
+      <HintPath>$(LauncherMainOutputDirectory)/PCLLF.Presentation.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="PCLLF.WPF.Core">
+      <HintPath>$(LauncherMainOutputDirectory)/PCLLF.WPF.Core.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="MeloongCore">
+      <HintPath>$(LauncherMainOutputDirectory)/MeloongCore.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="SchematicKit">
+      <HintPath>$(LauncherMainOutputDirectory)/SchematicKit.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="fNbt">
+      <HintPath>$(LauncherMainOutputDirectory)/fNbt.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <!-- Prebuilt Main references do not carry its transitive runtime-target graph.
+         Keep the same Windows caching asset as the actual product metadata client. -->
+    <PackageReference Include="System.Runtime.Caching" Version="10.0.0" Condition="'$(LauncherMainAssembly)'!=''" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="System.IO" />
+    <Using Remove="System.Windows.Forms;System.Drawing" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <None Include="../../modern/Main/FormMain.xaml" Link="assets/FormMain.xaml" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../modern/Main/Images/Branding/DefaultBackground.png" Link="assets/DefaultBackground.png" CopyToOutputDirectory="PreserveNewest" />
+<None Include="../../modern/Main/Images/Branding/DefaultBackgroundNight.png" Link="assets/DefaultBackgroundNight.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="StageActualLauncherOutput" AfterTargets="Build">
+    <ItemGroup>
+      <_FacadeMainOutput Include="@(ReferenceCopyLocalPaths)" Condition="'%(ReferenceCopyLocalPaths.Filename)'=='LivingPCL' and '%(ReferenceCopyLocalPaths.Extension)'=='.dll'" />
+    </ItemGroup>
+    <Error Condition="'@(_FacadeMainOutput)'==''" Text="Actual LF Main output is required; this host cannot validate a substitute assembly." />
+    <PropertyGroup>
+      <_FacadeMainDirectory>@(_FacadeMainOutput-&gt;'%(RootDir)%(Directory)')</_FacadeMainDirectory>
+    </PropertyGroup>
+    <ItemGroup>
+      <_FacadeRuntime Include="$(_FacadeMainDirectory)**/*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_FacadeRuntime)" DestinationFiles="@(_FacadeRuntime-&gt;'$(OutDir)%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

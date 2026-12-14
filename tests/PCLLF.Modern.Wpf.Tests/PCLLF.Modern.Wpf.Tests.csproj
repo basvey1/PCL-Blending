@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <LangVersion>13.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <Configurations>Debug;Release;Snapshot</Configurations>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../modern/Core/PCLLF.Core.csproj" />
+    <ProjectReference Include="../../PCLLF.WPF.Core/PCLLF.WPF.Core.csproj" />
+    <ProjectReference Include="../../modern/Presentation/PCLLF.Presentation.Modern.csproj" />
+    <!-- The net48 PowerShell acceptance scripts compile these exact C#5 sources too. -->
+    <Compile Include="../PCLLF.Windows.Tests/ResourceThumbnailControllerChecks.cs" Link="Acceptance/ResourceThumbnailControllerChecks.cs" />
+    <Compile Include="../PCLLF.Windows.Tests/KeybindingControllerChecks.cs" Link="Acceptance/KeybindingControllerChecks.cs" />
+    <Resource Include="../../Plain Craft Launcher 2/Images/Blocks/Grass.png" Link="Images/Blocks/Grass.png" />
+    <None Update="Fixtures/MyBitmapTransforms.Legacy.vb;Fixtures/Measure-BitmapTransforms.ps1" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

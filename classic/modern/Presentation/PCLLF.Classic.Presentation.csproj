@@ -1,0 +1,189 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The same LF controls, compiled XAML and complete animation engine as
+       ../../presentation/PCLLF.Presentation.csproj. NativeRuntime/NativeHost bind
+       real C# WPF frames; the complete LF theme/main-window host remains separate. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <OutputType>Library</OutputType>
+    <AssemblyName>PCLLF.Classic.Presentation</AssemblyName>
+    <RootNamespace>PCLLF.Presentation</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultPageItems>false</EnableDefaultPageItems>
+    <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
+    <Configurations>Debug;Release;Snapshot</Configurations>
+    <Deterministic>true</Deterministic>
+    <LangVersion>13.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../modern/Core/PCLLF.Core.csproj" />
+    <ProjectReference Include="../../PCLLF.WPF.Core/PCLLF.Classic.WPF.Core.csproj" />
+    <Compile Include="../../../presentation/Controls/ClipboardInterceptorView.cs" />
+    <Compile Include="../../presentation/Controls/ClassicControlAccess.cs" />
+    <Compile Include="../../presentation/Controls/CompiledControlLoader.cs" />
+    <Compile Include="../../../presentation/Controls/ControlAnimations.cs" />
+    <Compile Include="../../../presentation/Controls/ControlServices.cs" />
+    <Compile Include="../../../presentation/Controls/LazyLoadBehaviorView.cs" />
+    <Compile Include="../../presentation/Controls/MyButtonView.xaml.cs" />
+    <Compile Include="../../presentation/Controls/MyCardView.cs" />
+    <Compile Include="../../presentation/Controls/ClassicFrost.cs" />
+    <Compile Include="../../presentation/Controls/MyCheckBoxView.xaml.cs" />
+    <Compile Include="../../presentation/Controls/MyComboBoxItemView.cs" />
+    <Compile Include="../../presentation/Controls/MyComboBoxView.cs" />
+    <Compile Include="../../presentation/Controls/MyDropShadowView.cs" />
+    <Compile Include="../../presentation/Controls/MyExtraButtonView.xaml.cs" />
+    <Compile Include="../../presentation/Controls/MyExtraTextButtonView.xaml.cs" />
+    <Compile Include="../../presentation/Controls/MyHintView.xaml.cs" />
+    <Compile Include="../../presentation/Controls/MyIconButtonView.xaml.cs" />
+    <Compile Include="../../presentation/Controls/MyIconTextButtonView.xaml.cs" />
+    <Compile Include="../../presentation/Controls/MyImageView.cs" />
+    <Compile Include="../../presentation/Controls/MyListItemView.xaml.cs" />
+    <Compile Include="../../presentation/Controls/MyLoadingTrigger.cs" />
+    <Compile Include="../../presentation/Controls/MyLoadingView.xaml.cs" />
+    <Compile Include="../../presentation/Controls/MyMenuItemView.cs" />
+    <Compile Include="../../presentation/Controls/MyPageLeftView.cs" />
+    <Compile Include="../../presentation/Controls/MyPageRightView.cs" />
+    <Compile Include="../../presentation/Controls/MyRadioBoxView.xaml.cs" />
+    <Compile Include="../../presentation/Controls/MyRadioButtonView.xaml.cs" />
+    <Compile Include="../../presentation/Controls/MyScrollBarView.cs" />
+    <Compile Include="../../presentation/Controls/MyScrollViewerView.cs" />
+    <Compile Include="../../presentation/Controls/MySliderView.xaml.cs" />
+    <Compile Include="../../presentation/Controls/MyTextBoxView.cs" />
+    <Compile Include="../../presentation/Controls/MyTextButtonView.cs" />
+    <Compile Include="../../presentation/Controls/MyVirtualizingElementView.cs" />
+    <Compile Include="../../../presentation/Controls/NativeControlConverters.cs" />
+    <Compile Include="../../presentation/Controls/PageLoaderBinding.cs" />
+    <Compile Include="../../presentation/Controls/WindowResizer.cs" />
+    <Compile Include="../../../presentation/Animation/AnimationContracts.cs" />
+    <Compile Include="../../../presentation/Animation/AnimationEasing.cs" />
+    <Compile Include="../../../presentation/Animation/AnimationEngine.cs" />
+    <Compile Include="../../../presentation/Animation/AnimationFactories.cs" />
+    <Compile Include="../../../presentation/Animation/AnimationNativeData.cs" />
+    <Compile Include="../../../presentation/Animation/AnimationNativeHost.cs" />
+    <Compile Include="../../../presentation/Animation/AnimationNativeRuntime.cs" />
+    <Compile Include="../../../presentation/Animation/AnimationThreadDriver.cs" />
+    <Compile Include="../../presentation/Launch/LegacyLaunchAnimations.cs" />
+    <Compile Include="../../presentation/Launch/LegacyLaunchLeft.cs" />
+    <Compile Include="../../presentation/Launch/LegacyLaunchLeft.Progress.cs" />
+    <Compile Include="../../presentation/Launch/LegacyLaunchLeftContracts.cs" />
+    <Compile Include="../../presentation/Launch/LegacyLaunchRight.cs" />
+    <Compile Include="../../presentation/Launch/LegacyLaunchRight.Presets.cs" />
+    <Compile Include="../../presentation/Launch/LegacyLaunchSkins.cs" />
+    <Compile Include="../../presentation/Pages/Auxiliary/LegacyAuxiliaryBasicController.cs" />
+    <Compile Include="../../presentation/Pages/Auxiliary/LegacyAuxiliaryHelpContracts.cs" />
+    <Compile Include="../../presentation/Pages/Auxiliary/LegacyAuxiliaryHelpRuntime.cs" />
+    <Compile Include="../../presentation/Pages/Auxiliary/LegacyAuxiliaryNavigationController.cs" />
+    <Compile Include="../../presentation/Pages/Auxiliary/LegacyAuxiliaryPageContracts.cs" />
+    <Compile Include="../../presentation/Pages/Auxiliary/LegacyToolboxPageContracts.cs" />
+    <Compile Include="../../presentation/Pages/Auxiliary/LegacyToolboxPageController.cs" />
+    <Compile Include="../../presentation/Pages/Auxiliary/LegacyToolboxPageRuntime.cs" />
+    <Compile Include="../../presentation/Pages/PageSetup/LegacyPageSetupLaunchController.cs" />
+    <Compile Include="../../presentation/Pages/PageSetup/LegacyPageSetupLaunchRuntime.cs" />
+    <Compile Include="../../presentation/Pages/PageSetup/LegacyPageSetupSystemController.cs" />
+    <Compile Include="../../presentation/Pages/PageSetup/LegacyPageSetupUIController.cs" />
+    <Compile Include="../../presentation/Pages/PageSetup/LegacyPageSetupUIRuntime.cs" />
+    <Compile Include="../../../presentation/Pages/PageSetup/LegacySetupLaunchMemory.cs" />
+    <Compile Include="../../presentation/Pages/PageSetup/LegacySetupPageContracts.cs" />
+    <Compile Include="../../../presentation/Mods/LegacyLocalModFiles.cs" />
+    <Compile Include="../../presentation/Mods/LegacyLocalModItem.cs" />
+    <Compile Include="../../presentation/Mods/LegacyLocalModSelection.cs" />
+    <Compile Include="../../presentation/Mods/LegacyModPage.cs" />
+    <Compile Include="../../presentation/Mods/LegacyModPage.UpdateDelete.cs" />
+    <Compile Include="../../../presentation/Mods/LegacyModPage.Update.cs" />
+    <Compile Include="../../presentation/Mods/LegacyModPageContracts.cs" />
+    <Compile Include="../../../presentation/Shell/MainArgumentRuntime.cs" />
+    <Compile Include="../../presentation/Shell/MainHelpRuntime.cs" />
+    <Compile Include="../../presentation/Shell/MainHintRuntime.cs" />
+    <Compile Include="../../presentation/Shell/MainMessageRuntime.cs" />
+    <Compile Include="../../../presentation/Shell/MainSystemRuntime.cs" />
+    <Compile Include="../../../presentation/Shell/MainTimerRuntime.cs" />
+    <Compile Include="../../presentation/Shell/MusicRuntime.cs" />
+    <Compile Include="../../../presentation/Window/LegacyDragHelper.cs" />
+    <Compile Include="../../presentation/Window/LegacyMainWindowAppearance.cs" />
+    <Compile Include="../../presentation/Window/LegacyMainWindowContracts.cs" />
+    <Compile Include="../../presentation/Window/LegacyMainWindowController.cs" />
+    <Compile Include="../../presentation/Window/LegacyMainWindowExtras.cs" />
+    <Compile Include="../../presentation/Window/LegacyMainWindowInput.cs" />
+    <Compile Include="../../presentation/Window/LegacyMainWindowLifecycle.cs" />
+    <Compile Include="../../presentation/Window/LegacyMainWindowNavigation.cs" />
+    <Compile Include="../../presentation/Window/LegacyMainWindowStatics.cs" />
+    <Compile Include="../../../modern/Presentation/NativeWpf/Controls/ModernTooltipService.cs">
+      <Link>NativeWpf/Controls/ModernTooltipService.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Presentation/NativeWpf/Extensions/WpfExtensions.cs">
+      <Link>NativeWpf/Extensions/WpfExtensions.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Presentation/NativeWpf/General/Dialogs.cs">
+      <Link>NativeWpf/General/Dialogs.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Presentation/NativeWpf/LegacyConverterAliases.cs">
+      <Link>NativeWpf/LegacyConverterAliases.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Presentation/NativeWpf/Main.cs">
+      <Link>NativeWpf/Main.cs</Link>
+    </Compile>
+    <Compile Include="../../../modern/Presentation/NativeWpf/Utils/WindowsUtils.cs">
+      <Link>NativeWpf/Utils/WindowsUtils.cs</Link>
+    </Compile>
+    <Compile Include="../../presentation/Dialogs/MessageDialogController.cs" />
+    <Compile Include="../../presentation/Dialogs/MyMsgInputView.xaml.cs" />
+    <Compile Include="../../presentation/Dialogs/MyMsgSelectView.xaml.cs" />
+    <Compile Include="../../presentation/Dialogs/MyMsgTextView.xaml.cs" />
+    <Page Include="../../presentation/Dialogs/MyMsgInputView.xaml" Link="Dialogs/MyMsgInputView.xaml" />
+    <Page Include="../../presentation/Dialogs/MyMsgSelectView.xaml" Link="Dialogs/MyMsgSelectView.xaml" />
+    <Page Include="../../presentation/Dialogs/MyMsgTextView.xaml" Link="Dialogs/MyMsgTextView.xaml" />
+    <Compile Include="../../presentation/Accounts/LegacyDeviceLoginDialog.cs" />
+    <Compile Include="../../presentation/Accounts/LegacyLoggedInPages.cs" />
+    <Compile Include="../../presentation/Accounts/LegacyLoginContracts.cs" />
+    <Compile Include="../../presentation/Accounts/LegacyLoginPages.cs" />
+    <Compile Include="../../presentation/Accounts/LegacySkinControl.cs" />
+    <Compile Include="../../../presentation/Foundation/LegacyBaseUi.cs" />
+    <Compile Include="../../presentation/Foundation/LegacyBaseXaml.cs" />
+    <Compile Include="../../../presentation/Foundation/LegacyColor.cs" />
+    <Compile Include="../../../presentation/Foundation/LegacyRect.cs" />
+    <Compile Include="../../../presentation/Foundation/LegacyThemeHost.cs" />
+    <Compile Include="../../../presentation/Foundation/LegacyThemePalette.cs" />
+    <Compile Include="../../../presentation/Foundation/LegacyThemeService.cs" />
+    <Compile Include="../../../presentation/Foundation/LegacyTooltipThemeAdapter.cs" />
+    <Page Include="../../presentation/Controls/MyButtonView.xaml" Link="Controls/MyButtonView.xaml" />
+    <Page Include="../../presentation/Controls/MyCheckBoxView.xaml" Link="Controls/MyCheckBoxView.xaml" />
+    <Page Include="../../presentation/Controls/MyExtraButtonView.xaml" Link="Controls/MyExtraButtonView.xaml" />
+    <Page Include="../../presentation/Controls/MyExtraTextButtonView.xaml" Link="Controls/MyExtraTextButtonView.xaml" />
+    <Page Include="../../presentation/Controls/MyHintView.xaml" Link="Controls/MyHintView.xaml" />
+    <Page Include="../../presentation/Controls/MyIconButtonView.xaml" Link="Controls/MyIconButtonView.xaml" />
+    <Page Include="../../presentation/Controls/MyIconTextButtonView.xaml" Link="Controls/MyIconTextButtonView.xaml" />
+    <Page Include="../../presentation/Controls/MyListItemView.xaml" Link="Controls/MyListItemView.xaml" />
+    <Page Include="../../presentation/Controls/MyLoadingView.xaml" Link="Controls/MyLoadingView.xaml" />
+    <Page Include="../../presentation/Controls/MyRadioBoxView.xaml" Link="Controls/MyRadioBoxView.xaml" />
+    <Page Include="../../presentation/Controls/MyRadioButtonView.xaml" Link="Controls/MyRadioButtonView.xaml" />
+    <Page Include="../../presentation/Controls/MySliderView.xaml" Link="Controls/MySliderView.xaml" />
+    <Page Include="../../presentation/Controls/NativeControlConverters.xaml" Link="Controls/NativeControlConverters.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="NAudio">
+      <HintPath>../../../Plain Craft Launcher 2/Resources/NAudio.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <PackageReference Include="PolySharp" Version="1.15.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <DefineConstants>$(DefineConstants);SNAPSHOT</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Snapshot|AnyCPU'">
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+  <!-- Keep WPF names unambiguous while directly calling the real WinForms clipboard. -->
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms;System.Drawing" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Ookii.Dialogs.Wpf" Version="5.0.1" />
+  </ItemGroup>
+</Project>

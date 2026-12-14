@@ -1,0 +1,35 @@
+<Solution>
+  <Project Path="modern/Main/PCL-Living-Fork.Modern.csproj" />
+  <Folder Name="/Product/Classic/">
+    <Project Path="classic/modern/Main/PCLLF.Classic.csproj" />
+    <Project Path="classic/modern/Presentation/PCLLF.Classic.Presentation.csproj" />
+    <Project Path="classic/PCLLF.WPF.Core/PCLLF.Classic.WPF.Core.csproj" />
+  </Folder>
+  <Folder Name="/Product/">
+    <Project Path="modern/Core/PCLLF.Core.csproj" />
+    <Project Path="PCLLF.WPF.Core/PCLLF.WPF.Core.csproj" />
+    <Project Path="modern/Presentation/PCLLF.Presentation.Modern.csproj" />
+    <Project Path="PCLLF.MMCC.Core/PCLLF.MMCC.Core.csproj" />
+  </Folder>
+  <Folder Name="/Dependencies/">
+    <Project Path="MeloongCore/Shared/MeloongCore.csproj" />
+  </Folder>
+  <Folder Name="/Tests/Native/">
+    <Project Path="tests/PCLLF.Native.Facade.Tests/PCLLF.Native.Facade.Tests.csproj" />
+    <Project Path="tests/PCLLF.Mmc.Export.Tests/PCLLF.Mmc.Export.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Tests/" />
+  <Folder Name="/Tests/Components/">
+    <Project Path="tests/PCLLF.Modern.Wpf.Tests/PCLLF.Modern.Wpf.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Tests/Pure/">
+    <Project Path="tests/PCLLF.Migration.Tests/PCLLF.Migration.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Build inputs/">
+    <File Path="docs/BUILDING_MODERN.md" />
+    <File Path="modern/BuildResources/ResourceGenerator.csproj" />
+    <File Path="modern/BuildEvents/filter-task/Lf.Build.Tasks.csproj" />
+    <File Path="modern/Main/MainResources.targets" />
+    <File Path="modern/BuildEvents/LfWithEvents.targets" />
+  </Folder>
+</Solution>

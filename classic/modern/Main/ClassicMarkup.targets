@@ -1,0 +1,55 @@
+<Project>
+  <!-- Keep the LF XAML sources verbatim. Only generated markup uses the classic assembly identities. -->
+  <PropertyGroup>
+    <ClassicMarkupDir>$(BaseIntermediateOutputPath)ClassicMarkup/$(Configuration)/$(TargetFramework)/$(RuntimeIdentifier)/</ClassicMarkupDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <OriginalClassicMarkup Include="Application.xaml;Glass/GlassLauncherView.xaml;Glass/GlassPresentationResources.xaml" />
+    <Page Remove="@(OriginalClassicMarkup)" />
+    <Page Include="$(ClassicMarkupDir)Application.xaml" Link="Application.xaml" />
+    <Page Include="$(ClassicMarkupDir)ApplicationResources.xaml" Link="ApplicationResources.xaml" />
+    <Page Include="$(ClassicMarkupDir)Glass/GlassLauncherView.xaml" Link="Glass/GlassLauncherView.xaml" />
+    <Page Include="$(ClassicMarkupDir)Glass/GlassPresentationResources.xaml" Link="Glass/GlassPresentationResources.xaml" />
+  </ItemGroup>
+  <UsingTask TaskName="ResolveClassicMarkup" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Sources ParameterType="Microsoft.Build.Framework.ITaskItem[]" Required="true" />
+      <DirectoryName ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Xml.Linq" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        foreach (var source in Sources) {
+            var target = Path.Combine(DirectoryName, source.ItemSpec);
+            Directory.CreateDirectory(Path.GetDirectoryName(target));
+            var markup = File.ReadAllText(source.GetMetadata("FullPath"))
+                .Replace("assembly=PCLLF.Presentation\"", "assembly=PCLLF.Classic.Presentation\"")
+                .Replace("assembly=PCLLF.WPF.Core\"", "assembly=PCLLF.Classic.WPF.Core\"");
+            if (!File.Exists(target) || File.ReadAllText(target) != markup) File.WriteAllText(target, markup);
+            if (source.ItemSpec == "Application.xaml") {
+                var application = XDocument.Parse(markup, LoadOptions.PreserveWhitespace).Root;
+                var wpf = application.Name.Namespace;
+                var dictionary = application.Element(wpf + "Application.Resources")?.Element(wpf + "ResourceDictionary");
+                if (dictionary == null) throw new InvalidDataException("Classic application resources are missing.");
+                foreach (var declaration in application.Attributes()) {
+                    if (declaration.IsNamespaceDeclaration && dictionary.Attribute(declaration.Name) == null)
+                        dictionary.Add(new XAttribute(declaration));
+                }
+                var xaml = XNamespace.Get("http://schemas.microsoft.com/winfx/2006/xaml");
+                dictionary.SetAttributeValue(xaml + "Class", "PCL.ClassicApplicationResources");
+                var resourcesPath = Path.Combine(DirectoryName, "ApplicationResources.xaml");
+                var resources = dictionary.ToString(SaveOptions.DisableFormatting);
+                if (!File.Exists(resourcesPath) || File.ReadAllText(resourcesPath) != resources)
+                    File.WriteAllText(resourcesPath, resources);
+            }
+        }
+      ]]></Code>
+    </Task>
+  </UsingTask>
+  <Target Name="PrepareClassicMarkup" BeforeTargets="PrepareForBuild"
+          Inputs="@(OriginalClassicMarkup);$(MSBuildThisFileFullPath)"
+          Outputs="@(OriginalClassicMarkup->'$(ClassicMarkupDir)%(Identity)');$(ClassicMarkupDir)ApplicationResources.xaml">
+    <ResolveClassicMarkup Sources="@(OriginalClassicMarkup)" DirectoryName="$(MSBuildProjectDirectory)/$(ClassicMarkupDir)" />
+  </Target>
+</Project>
