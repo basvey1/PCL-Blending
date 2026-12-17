@@ -278,7 +278,8 @@ public static class Paths {
     /// <summary>
     /// 可执行文件所在的文件夹。
     /// </summary>
-    public static string Base => PathUtils.AddSlashSuffix(AppContext.BaseDirectory);
+    public static string Base => PathUtils.AddSlashSuffix(ExecutableDirectory ?? AppContext.BaseDirectory);
+    public static string? ExecutableDirectory { get; set; }
     /// <summary>
     /// 可执行文件所在的文件夹中，名为 <see cref="Main.AppName"/> 的子文件夹。
     /// </summary>

@@ -32,7 +32,7 @@ internal sealed class GlassAboutPage : ContentControl
         stack.Children.Add(Section("许可与版权声明", Licenses));
         stack.Children.Add(Section("离线许可与来源", () => {
             var offline = TextSection(AboutContent.OfflineText, AboutContent.OfflineLinks);
-            offline.Children.Add(LicenseText("ThirdParty.txt"));
+            offline.Children.Add(LicenseText("BlendingSources.txt", "Nex.txt", "Cex.txt", "ThirdParty.txt"));
             return offline;
         }));
         Scroll = new ScrollViewer { Content = stack, Style = _resources.Style("GlassPresentationScrollViewer"),

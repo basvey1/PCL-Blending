@@ -11,7 +11,7 @@ internal static class AboutContent
     internal static readonly Credit[] Authors = [
         new("龙腾猫跃", "PCL 原作者", "/LivingPCL;component/Images/Heads/LTCat.jpg", new("支持原作者", "https://meloong.com/afd/a/LTCat")),
         new("HerobrineXia", "PCL 协力开发者", "/LivingPCL;component/Images/Heads/HerobrineXia.png", null),
-        new("DDZmumo", "PCL-Blending 维护者 · 功能与体验改进", "/LivingPCL;component/Images/Heads/DDZmumo.png", new("GitHub 主页", "https://github.com/DDZmumo")),
+        new("DDZmumo", "PCL Living Fork 维护者 · 双界面与整包更新", "/LivingPCL;component/Images/Heads/DDZmumo.png", new("GitHub 主页", "https://github.com/DDZmumo")),
         new("PCL-Blending", "当前版本：%VERSION%", "/LivingPCL;component/Images/Branding/PCL-Blending.png", new("检查更新", null)),
     ];
 
@@ -29,12 +29,15 @@ internal static class AboutContent
     ];
 
     internal static readonly string[] ProjectText = [
-        "PCL-Blending 是基于 PCL 原项目的第三方修改版本，由 DDZmumo 维护。源码基线与逆向参考说明见项目 NOTICE。",
+        "PCL-Blending 是基于 PCL 原项目的第三方修改版本。双界面与整包更新源自 Living Fork，插件引擎源自 Nex，模组诊断与部分存档兼容源自 CEX。完整来源和许可见项目仓库。",
         "PCLLF 确认原创的独立源码采用 MPL-2.0；继承的 PCL 代码、混合来源及第三方组件保留各自许可。具体范围和完整协议可在本页下方离线查看。",
         "CurseForge 第三方 API 申请已获批。\n本版已接入正式 API Key。",
     ];
     internal static readonly Link[] ProjectLinks = [
-        new("项目仓库", "https://github.com/DDZmumo/PCL-Living-Fork"),
+        new("项目仓库", "https://github.com/basvey1/PCL-Blending"),
+        new("Living Fork 上游", "https://github.com/DDZmumo/PCL-Living-Fork"),
+        new("Nex 上游", "https://github.com/PCL-Nex-Developer/PCL2-Nex"),
+        new("CEX 上游", "https://github.com/12112-boop/PCL-CEX"),
         new("PCL 原作仓库", "https://github.com/Meloong-Git/PCL"),
     ];
 

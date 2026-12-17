@@ -57,6 +57,6 @@ using System.Windows;
 // 方法是按如下所示使用“*”
 
 [assembly: AssemblyVersion("1.7.1.0")]
-[assembly: AssemblyFileVersion("1.7.1.0")]
+[assembly: AssemblyFileVersion("0.1.1.0")]
 [assembly: AssemblyInformationalVersion(PCL.ModBase.VersionBaseName)]
 [assembly: NeutralResourcesLanguage("")]

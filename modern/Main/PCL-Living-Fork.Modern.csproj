@@ -247,6 +247,9 @@
 <Resource Include="Images/Branding/PCL-Blending.png" />
 <Resource Include="Images/Branding/PCL-Blending.ico" />
 <Resource Include="../ThirdParty/Markdig/LICENSE.txt"><Link>Licenses/Markdig.txt</Link></Resource>
+<Resource Include="../../Nex/LICENSE"><Link>Licenses/Nex.txt</Link></Resource>
+<Resource Include="../../CEX-LICENCE"><Link>Licenses/Cex.txt</Link></Resource>
+<Resource Include="../../THIRD-PARTY-NOTICES.md"><Link>Licenses/BlendingSources.txt</Link></Resource>
 <Resource Include="../../licenses/THIRD-PARTY-NOTICES.txt"><Link>Licenses/ThirdParty.txt</Link></Resource>
 <Resource Include="../ThirdParty/MeloongCore-Wpf/LICENSE.txt"><Link>Licenses/MeloongCore.txt</Link></Resource>
 <Resource Include="../ThirdParty/dotnet-runtime-bundle/LICENSE.TXT"><Link>Licenses/dotnet-runtime.txt</Link></Resource>

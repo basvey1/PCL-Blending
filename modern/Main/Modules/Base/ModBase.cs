@@ -28,7 +28,7 @@ namespace PCL
         #region 声明
 
         // 下列版本信息由更新器自动修改
-        public const string ReleaseBaselineVersion = "1.7.1";
+        public const string ReleaseBaselineVersion = "0.1.1";
         public const bool ReleaseBaselineIsPrerelease = false;
 #if OFFICIAL_RELEASE
         public const string VersionBaseName = ReleaseBaselineVersion;
@@ -37,7 +37,7 @@ namespace PCL
 #endif
         public const string LauncherDisplayName = PCLCS.Startup.LauncherWindowActivation.ModernCaption;
         public const string LauncherExecutableName = "PCL-Living-Fork-" + VersionBaseName + ".exe";
-        public const string LauncherRepository = "DDZmumo/PCL-Living-Fork";
+        public const string LauncherRepository = "basvey1/PCL-Blending";
         public const string LauncherRepositoryUrl = "https://github.com/" + LauncherRepository;
         public const string LauncherIssuesUrl = LauncherRepositoryUrl + "/issues";
         public const string LauncherReleasesUrl = LauncherRepositoryUrl + "/releases";

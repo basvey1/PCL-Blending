@@ -1,4 +1,4 @@
-﻿param(
+param(
     [ValidateSet('Debug', 'Release', 'Snapshot')][string]$Configuration = 'Release',
     [string]$OutputPath,
     [string]$DotnetPath = 'dotnet',
@@ -36,7 +36,7 @@ try {
         # Reuse this wrapper's sole GUID/lease/finally for credential material.
         $selfContained = if ($Slim) { 'false' } else { 'true' }
         $publishArgs += @('-r', 'win-x64', '--self-contained', $selfContained,
-            '-p:PublishSingleFile=true', '-p:IncludeNativeLibrariesForSelfExtract=true', '-p:EnableCompressionInSingleFile=false',
+            '-p:PublishSingleFile=true', '-p:IncludeNativeLibrariesForSelfExtract=true', '-p:IncludeAllContentForSelfExtract=true', '-p:EnableCompressionInSingleFile=false',
             '-p:PublishReadyToRun=false', '-p:PublishTrimmed=false', '-p:DebugType=none', '-p:DebugSymbols=false')
     }
     if ($EnableLegacyLink) { $publishArgs += '-p:EnableLegacyLink=true' }

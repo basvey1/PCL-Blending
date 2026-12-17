@@ -41,6 +41,8 @@ internal static class LauncherEntryPoint {
             return LocalSkinServiceProcess.RunWorkerAsync(input, output).GetAwaiter().GetResult();
         }
 
+        if (Environment.ProcessPath is { } executable)
+            MeloongCore.Paths.ExecutableDirectory = Path.GetDirectoryName(executable);
         Application.Main();
         return Environment.ExitCode;
     }

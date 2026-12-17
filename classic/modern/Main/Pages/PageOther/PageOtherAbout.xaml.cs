@@ -47,7 +47,7 @@ namespace PCL
         {
             if (CardOfflineLicenses.IsSwapped) return;
             CardOfflineLicenses.Swap -= LoadOfflineLicenses;
-            LabThirdPartyLicenses.Text = ReadLicense("ThirdParty.txt");
+            LabThirdPartyLicenses.Text = string.Join("\n\n", ReadLicense("BlendingSources.txt"), ReadLicense("Nex.txt"), ReadLicense("Cex.txt"), ReadLicense("ThirdParty.txt"));
         }
 
         private static string ReadLicense(string name)

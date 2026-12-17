@@ -4,10 +4,11 @@ PCL-Blending 是基于 Plain Craft Launcher 的第三方 Windows 启动器。原
 
 ## 使用
 
-完整解压 Windows x64 发行包后，双击 `PCL-Blending.exe`。包内含 .NET 运行库和插件引擎。移动程序时请保留同目录文件。仅下载源码时，可按下文构建。
+Windows x64 用户可直接下载并双击 `PCL-Blending.exe`。ZIP 内也只包含同一个 EXE。运行库与插件引擎内置。第一次运行会按使用情况创建设置和日志目录。现有用户可退出启动器后替换原目录中的 EXE，以便继续使用原有配置和游戏文件。
 
 [GitHub 发行包](https://github.com/basvey1/PCL-Blending/releases)
 
+- **打开游戏目录**：在启动页打开「实例设置」，在实例概览中点「版本文件夹」。存档和模组也有各自的文件夹入口。
 - **切换界面**：打开「设置 → 个性化」，在现代工作台与经典界面之间切换。两个界面共享实例和设置。
 - **同步正版账号**：如果本机的官方 PCL 保存了正版登录，且 PCL-Blending 尚未登录正版账号，启动后可在右下角点「立即同步」。选择「忽略」会关闭本次提示。原会话失效时，请在原 PCL 重新登录后重试。
 - **整包差异更新**：在实例设置中打开整包更新。对存在安装来源记录的实例，沿用 Living Fork 的来源匹配、变更预览、冲突保护、差异下载和事务回滚。
@@ -31,10 +32,10 @@ PCL-Blending 是基于 Plain Craft Launcher 的第三方 Windows 启动器。原
 在本目录用 Windows 和 .NET 10 SDK 执行
 
 ```powershell
-dotnet publish "modern/Main/PCL-Living-Fork.Modern.csproj" -c Release -r win-x64 --self-contained true -p:PublishSingleFile=false -p:DeterministicSourcePaths=false -o "../dist/PCL-Blending/windows-x64"
+./scripts/Build-ModernRelease.ps1 -Configuration Release -NativePayload -OfficialRelease -OutputPath "../dist/PCL-Blending/windows-x64"
 ```
 
-产物中的 `LivingPCL.exe` 为构建入口，交付时在保留同目录依赖的情况下命名为 `PCL-Blending.exe`。
+将发布产物 `LivingPCL.exe` 命名为 `PCL-Blending.exe` 即可分发。
 
 
 ## 验证
